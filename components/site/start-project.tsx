@@ -125,12 +125,12 @@ const BUDGET_OPTIONS = [
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const STEP_LABELS = ["Information", "Service", "Price"] as const;
-const TITLES = [
-  "Your information",
-  "Service & your project",
-  "Plan & budget",
-  "Almost done",
-] as const;
+const TITLES: React.ReactNode[] = [
+  <>Your <em>information</em></>,
+  <>Service &amp; your <em>project</em></>,
+  <>Plan &amp; <em>budget</em></>,
+  <>Almost <em>done</em></>,
+];
 
 export function StartProjectDialog() {
   const [open, setOpen] = useState(false);
@@ -292,25 +292,24 @@ export function StartProjectDialog() {
           <p className="sp-sub">
             {step < 4
               ? "Three quick steps. I reply within 24 hours with a clear plan and a fixed quote."
-              : "Your request is ready — send it with one tap below."}
+              : "Your details are filled in and ready — send them on WhatsApp or by email."}
           </p>
         </div>
 
-        {step < 4 && (
-          <div className="sp-progress" aria-label={`Step ${step} of 3`}>
-            <div className="sp-count">
-              <span>
-                Step <b>{step}</b> of 3
-              </span>
-              <span>{STEP_LABELS[step - 1]}</span>
-            </div>
-            <div className="sp-segs" aria-hidden="true">
-              {[1, 2, 3].map((i) => (
-                <i key={i} className={i <= step ? "on" : undefined} />
-              ))}
-            </div>
+        <div
+          className="sp-progress"
+          aria-label={step < 4 ? `Step ${step} of 3` : "Done, ready to send"}
+        >
+          <div className="sp-count">
+            <span>{step < 4 ? `Step ${step} of 3` : "Done"}</span>
+            <span>{step < 4 ? STEP_LABELS[step - 1] : "Ready to send"}</span>
           </div>
-        )}
+          <div className="sp-segs" aria-hidden="true">
+            {[1, 2, 3].map((i) => (
+              <i key={i} className={i <= step ? "on" : undefined} />
+            ))}
+          </div>
+        </div>
 
         <form className="sp-form" onSubmit={(e) => e.preventDefault()}>
           {step === 1 && (
@@ -382,8 +381,7 @@ export function StartProjectDialog() {
 
           {step === 2 && (
             <div className="sp-step on">
-              <p className="sp-group-label">Which services do you need? *</p>
-              <p className="sp-check-note">Tick as many as apply.</p>
+              <p className="sp-group-label">Which services do you need? * <span>(tick as many as apply)</span></p>
               <div className="sp-choices">
                 {SERVICES.map((svc) => (
                   <label key={svc.slug} className="sp-choice">
@@ -423,7 +421,7 @@ export function StartProjectDialog() {
               <p className="sp-group-label">Choose a plan</p>
               <div className="sp-choices">
                 {PLANS.map((p) => (
-                  <label key={p.name} className="sp-choice">
+                  <label key={p.name} className="sp-choice plan">
                     <input
                       type="radio"
                       name="sp-plan"
@@ -474,22 +472,17 @@ export function StartProjectDialog() {
 
               <div className="sp-summary">
                 <h3>Quick summary</h3>
-                <dl>
-                  <dt>Name</dt>
-                  <dd>{form.name.trim() || "—"}</dd>
-                  <dt>Services</dt>
-                  <dd>{form.services.join(", ") || "Service not chosen"}</dd>
-                  {form.website.trim() && (
-                    <>
-                      <dt>Website</dt>
-                      <dd>{form.website.trim()}</dd>
-                    </>
-                  )}
-                  <dt>Plan</dt>
-                  <dd>{form.plan || "Not sure yet"}</dd>
-                  <dt>Budget</dt>
-                  <dd>{budgetLabel}</dd>
-                </dl>
+                <p>
+                  {[
+                    form.name.trim() || "Your name",
+                    form.services.join(", ") || "Service not chosen",
+                    form.plan || null,
+                    form.website.trim() || null,
+                    `Budget ${budgetLabel}`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
               </div>
             </div>
           )}
@@ -509,13 +502,13 @@ export function StartProjectDialog() {
                   </svg>
                 </div>
                 <h3>
-                  Request ready,{" "}
-                  <em>{form.name.trim().split(" ")[0] || "thank you"}!</em>
+                  Your request is <em>ready to send</em>
                 </h3>
                 <p>
-                  Your details are written and ready. Tap one button below to
-                  send them to me — WhatsApp is fastest. I reply within{" "}
-                  <b>24 hours</b> with a clear plan and a fixed quote.
+                  One last tap: send your details to Asif on WhatsApp or by
+                  email — the message opens filled in, ready in your own app.{" "}
+                  <b>He replies within 24 hours</b> with a clear plan and a
+                  fixed quote.
                 </p>
                 <div className="sp-send">
                   <a
@@ -527,19 +520,15 @@ export function StartProjectDialog() {
                     Send on WhatsApp →
                   </a>
                   <a className="btn solid" href={mailtoHref}>
-                    Send via email →
+                    Send by email →
                   </a>
                 </div>
-                <p>
-                  Prefer to talk first? WhatsApp {SITE.phoneDisplay} ·{" "}
-                  {SITE.email}
-                </p>
                 <button
                   type="button"
                   className="sp-done"
                   onClick={() => setOpen(false)}
                 >
-                  Done
+                  Done — close
                 </button>
               </div>
             </div>
@@ -576,7 +565,8 @@ export function StartProjectDialog() {
                   className="btn solid sp-submit"
                   onClick={submit}
                 >
-                  Submit request →
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg>
+                  Submit request
                 </button>
               )}
             </div>

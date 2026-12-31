@@ -1,5 +1,26 @@
 import type { Metadata } from "next";
+import { Archivo, Manrope } from "next/font/google";
 import "./globals.css";
+
+/**
+ * Preview fonts, self-hosted by Next at build time (next/font) so they
+ * always load on live — no runtime Google Fonts request that can fail
+ * and drop the header/site back to a fallback face.
+ * Archivo = headings + logo, Manrope = body + nav + buttons.
+ */
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 import { SITE } from "@/lib/site";
 import { StartProjectDialog } from "@/components/site/start-project";
 
@@ -63,15 +84,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html lang="en" className={`h-full ${archivo.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Manrope:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="min-h-full antialiased">
         {children}
