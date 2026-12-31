@@ -18,7 +18,7 @@ export const LANDSCAPING = {
     { label: "Contact", href: "#estimate" },
   ],
   /* The forms on these demo pages enquire about the portfolio's own services. */
-  formServices: ["Web Development", "Web App Development", "Mobile App Development", "E-commerce & Automation", "Marketing & SEO", "Support & Maintenance"],
+  formServices: ["Web Development", "Web App Development", "AI Automation", "E-commerce & Automation", "SEO", "Support & Maintenance"],
   formBudgets: ["Less than $500", "$500 – $1,000", "$1,000 – $5,000", "$5,000+", "Not sure yet"],
   cities: ["Richmond", "Midlothian", "Chesterfield", "Glen Allen", "Short Pump", "Henrico", "Powhatan", "Mechanicsville", "Goochland", "Brandermill", "Hanover"],
   hero: {

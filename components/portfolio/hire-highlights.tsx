@@ -90,10 +90,10 @@ export function HireHighlights() {
     <section className="relative overflow-hidden bg-[var(--panel)] px-6 py-20 text-foreground lg:px-10 lg:py-28">
       <div className="relative mx-auto max-w-[1440px]">
         <div className="mx-auto mb-14 max-w-2xl text-center">
-          <span className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-[#1a6b3d]">
-            <span className="h-px w-8 bg-[#1a6b3d]" />
+          <span className="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-[#008187]">
+            <span className="h-px w-8 bg-[#008187]" />
             What Drives Me
-            <span className="h-px w-8 bg-[#1a6b3d]" />
+            <span className="h-px w-8 bg-[#008187]" />
           </span>
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
             The values behind every build

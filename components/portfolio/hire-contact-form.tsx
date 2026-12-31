@@ -7,8 +7,8 @@ const EMAIL = "raoasifriyasat@gmail.com";
 
 const SERVICES = [
   "Web Development",
-  "Meta Ads",
-  "SEO / Marketing",
+  "SEO",
+  "AI Automation & Agents",
   "E-commerce / Shopify",
   "Speed Optimization",
   "Maintenance & Support",
@@ -25,7 +25,7 @@ const BUDGETS = [
 ];
 
 const fieldClass =
-  "h-12 w-full rounded-xl border border-border bg-card px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#1a6b3d]";
+  "h-12 w-full rounded-xl border border-border bg-card px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#008187]";
 
 type SelectProps = {
   value: string;
@@ -64,7 +64,7 @@ function OrangeSelect({ value, onChange, options, placeholder, invalid }: Select
         aria-haspopup="listbox"
         aria-expanded={open}
         className={`flex h-12 w-full items-center justify-between gap-2 rounded-xl border bg-card px-4 text-sm outline-none transition-colors ${
-          invalid ? "border-red-500/70" : "border-border focus:border-[#1a6b3d]"
+          invalid ? "border-red-500/70" : "border-border focus:border-[#008187]"
         } ${value ? "text-foreground" : "text-muted-foreground"}`}
       >
         <span className="truncate">{value || placeholder}</span>
@@ -88,12 +88,12 @@ function OrangeSelect({ value, onChange, options, placeholder, invalid }: Select
                   onChange(opt);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-[#1a6b3d]/15 ${
-                  selected ? "font-semibold text-[#1a6b3d]" : "text-muted-foreground"
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-[#008187]/15 ${
+                  selected ? "font-semibold text-[#008187]" : "text-muted-foreground"
                 }`}
               >
                 <span className="truncate">{opt}</span>
-                {selected && <Check className="h-4 w-4 shrink-0 text-[#1a6b3d]" />}
+                {selected && <Check className="h-4 w-4 shrink-0 text-[#008187]" />}
               </button>
             );
           })}
@@ -180,19 +180,19 @@ export function HireContactForm() {
         required
         rows={5}
         placeholder="Tell me about your project — what you need, timeline, and anything important."
-        className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#1a6b3d]"
+        className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#008187]"
       />
 
       <button
         type="submit"
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-6 py-4 text-sm font-bold uppercase tracking-wide text-white transition-opacity hover:opacity-90 sm:w-auto"
+        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#008187] to-[#008187] px-6 py-4 text-sm font-bold uppercase tracking-wide text-white transition-opacity hover:opacity-90 sm:w-auto"
       >
         Send message
         <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
       </button>
 
       {sent && (
-        <p className="flex items-center gap-2 text-sm text-[#1a6b3d] dark:text-[#1a6b3d]">
+        <p className="flex items-center gap-2 text-sm text-[#008187] dark:text-[#008187]">
           <Check className="h-4 w-4" />
           Your email app should open — just hit send and I&apos;ll reply within 24 hours.
         </p>

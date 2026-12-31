@@ -1,0 +1,11 @@
+Service page images: free stock photos from Pexels (Pexels License).
+web-development-hero.webp - Pexels photo 7988747
+web-development-side.webp - Pexels photo 574069
+seo-hero.webp - Pexels photo 265087
+seo-side.webp - Pexels photo 3861957
+ai-automation-hero.webp - Pexels photo 8386440
+ai-automation-side.webp - Pexels photo 8386369
+website-rescue-hero.webp - Pexels photo 17323801
+website-rescue-side.webp - Pexels photo 2881232
+maintenance-support-hero.webp - Pexels photo 7682352
+maintenance-support-side.webp - Pexels photo 7709216

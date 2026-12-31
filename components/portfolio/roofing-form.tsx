@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 const EMAIL = "raoasifriyasat@gmail.com";
 
 const field =
-  "h-14 w-full rounded-full border border-border bg-background px-6 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#1a6b3d]";
+  "h-14 w-full rounded-full border border-border bg-background px-6 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#008187]";
 
 type Props = { services: string[]; button: string; source: string; className?: string };
 
@@ -33,7 +33,7 @@ export function RoofingForm({ services, button, source, className = "grid gap-4 
   if (sent) {
     return (
       <div className="flex items-start gap-3 rounded-2xl border border-border p-5">
-        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#1a6b3d]" />
+        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#008187]" />
         <p className="text-sm text-muted-foreground">
           Your mail app should have opened with the details filled in. Send it and we will reply within one business day.
         </p>
@@ -59,7 +59,7 @@ export function RoofingForm({ services, button, source, className = "grid gap-4 
       <input name="message" placeholder="How can we help" aria-label="How can we help" className={field} />
       <button
         type="submit"
-        className="h-14 rounded-full bg-[#1a6b3d] text-sm font-bold uppercase text-white transition-opacity hover:opacity-90"
+        className="h-14 rounded-full bg-[#008187] text-sm font-bold uppercase text-white transition-opacity hover:opacity-90"
       >
         {button}
       </button>

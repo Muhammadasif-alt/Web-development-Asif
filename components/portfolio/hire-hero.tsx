@@ -60,19 +60,19 @@ export function HireHero({
           by day, near-black shading into deep green by night. No photo behind the copy. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#f7fbf9_0%,#e8f3ec_55%,#d3eadb_100%)] dark:bg-[linear-gradient(135deg,#000_0%,#020905_60%,#06150d_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#f2f8f8_0%,#eef1f6_55%,#e6dcc4_100%)] dark:bg-[linear-gradient(135deg,#000_0%,#050f24_60%,#050f24_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-48 -top-48 h-[680px] w-[680px] rounded-full bg-[#1a6b3d]/20 blur-3xl dark:bg-[#1a6b3d]/25"
+        className="pointer-events-none absolute -right-48 -top-48 h-[680px] w-[680px] rounded-full bg-[#008187]/20 blur-3xl dark:bg-[#008187]/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-56 -left-40 h-[520px] w-[520px] rounded-full bg-[#1a6b3d]/10 blur-3xl dark:bg-[#1a6b3d]/15"
+        className="pointer-events-none absolute -bottom-56 -left-40 h-[520px] w-[520px] rounded-full bg-[#008187]/10 blur-3xl dark:bg-[#008187]/15"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(26,107,61,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(26,107,61,0.08)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(0,129,135,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,129,135,0.08)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_85%)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)]"
       />
 
       <div className="relative z-10 flex min-h-screen flex-col">
@@ -92,13 +92,13 @@ export function HireHero({
         >
         <div className={form ? "w-full lg:flex-1" : "contents"}>
           {/* Same badge pill the home hero uses, so every page opens the same way. */}
-          <p className="inline-flex w-fit items-center gap-2.5 rounded-full border border-[#1a6b3d]/30 bg-[#1a6b3d]/8 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1a6b3d] dark:border-[#1a6b3d]/60 dark:bg-[#1a6b3d]/15 dark:text-white">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#1a6b3d] dark:bg-[#1a6b3d]" />
+          <p className="inline-flex w-fit items-center gap-2.5 rounded-full border border-[#008187]/30 bg-[#008187]/8 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#008187] dark:border-[#008187]/60 dark:bg-[#008187]/15 dark:text-white">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#008187] dark:bg-[#008187]" />
             {small}
           </p>
           <h1 className="mt-7 font-extrabold leading-[0.95] tracking-tight text-neutral-950 dark:text-white text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem]">
             {head}{head && " "}
-            <span className="text-[#1a6b3d] dark:text-[#1a6b3d]">{tail}</span>
+            <span className="text-[#008187] dark:text-[#008187]">{tail}</span>
           </h1>
 
           {(taglineTitle || taglineText || primaryCta || secondaryCta) && (
@@ -119,7 +119,7 @@ export function HireHero({
                   {primaryCta && (
                     <Link
                       href={primaryCta.href}
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-6 py-3 text-sm font-bold text-white transition-transform hover:scale-105"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#008187] to-[#008187] px-6 py-3 text-sm font-bold text-white transition-transform hover:scale-105"
                     >
                       {primaryCta.label}
                       <span className="grid h-6 w-6 place-items-center rounded-full bg-white/25 text-white">
@@ -144,7 +144,7 @@ export function HireHero({
             <ul className="mt-7 space-y-2.5">
               {bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-white/85 sm:text-base">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1a6b3d]" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#008187]" />
                   {b}
                 </li>
               ))}

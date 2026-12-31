@@ -19,10 +19,8 @@ export const personSchema = () => ({
   sameAs: SOCIAL_URLS,
   knowsAbout: [
     "Web Application Development",
-    "Mobile App Development",
     "MERN Stack",
     "React",
-    "React Native",
     "Node.js",
     "Next.js",
     "WordPress",
@@ -30,6 +28,7 @@ export const personSchema = () => ({
     "WooCommerce",
     "E-commerce",
     "Search Engine Optimization",
+    "AI Automation",
     "Core Web Vitals",
   ],
 });
@@ -51,12 +50,11 @@ export const businessSchema = () => ({
   sameAs: SOCIAL_URLS,
   priceRange: "$$",
   serviceType: [
-    "Web Application Development",
-    "Mobile App Development",
-    "E-commerce and Automation",
     "Web Development",
-    "Marketing and SEO",
-    "Support and Maintenance",
+    "Search Engine Optimization",
+    "AI Automation and Agents",
+    "Website Rescue",
+    "Maintenance and Support",
   ],
 });
 

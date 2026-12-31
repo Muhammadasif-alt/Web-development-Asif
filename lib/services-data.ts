@@ -512,15 +512,14 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
   },
   {
     key: "marketing",
-    title: "Marketing & SEO",
-    subtitle: "Get found, get leads, grow revenue",
+    title: "SEO & AI automation",
+    subtitle: "Get found, get leads, follow up fast",
     icon: Megaphone,
-    cta: "View all marketing services",
-    href: "/services/marketing",
+    cta: "View SEO services",
+    href: "/services/seo",
     items: [
       { slug: "seo", badge: "High ROI", featured: true },
-      { name: "Meta Ads", href: "/services/marketing", badge: "Facebook / IG" },
-      { name: "Social Media", href: "/services/marketing", badge: "Content" },
+      { name: "AI Automation & Agents", href: "/services/ai-automation", badge: "Lead follow-up" },
     ],
   },
   {

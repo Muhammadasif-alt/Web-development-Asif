@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 type Props = { before: string; after: string; beforeLabel: string; afterLabel: string; accent?: string; aspect?: string; frame?: string; labelRight?: string };
 
 /** Drag-to-compare slider. Pointer events cover mouse, touch and pen; the range input keeps it keyboard-usable. */
-export function BeforeAfter({ before, after, beforeLabel, afterLabel, accent = "#1a6b3d", aspect = "aspect-[1600/686]", frame = "rounded-3xl border border-white/15", labelRight = "right-4" }: Props) {
+export function BeforeAfter({ before, after, beforeLabel, afterLabel, accent = "#008187", aspect = "aspect-[1600/686]", frame = "rounded-3xl border border-white/15", labelRight = "right-4" }: Props) {
   const [pos, setPos] = useState(50);
   const box = useRef<HTMLDivElement>(null);
 

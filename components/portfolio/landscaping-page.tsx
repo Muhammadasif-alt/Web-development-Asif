@@ -10,13 +10,13 @@ import { faqSchema, breadcrumbSchema, businessSchema } from "@/lib/schema";
 import { LANDSCAPING as D } from "@/lib/landscaping-page";
 import type { Industry } from "@/lib/industries-data";
 
-const GREEN = "#1a6b3d";
+const GREEN = "#008187";
 
 /** Square image with the top-right and bottom-left corners cut off. */
 const CUT = "polygon(0 0, 88% 0, 100% 12%, 100% 100%, 10% 100%, 0 90%)";
 
 const btn =
-  "inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.03]";
+  "inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#008187] to-[#008187] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-[1.03]";
 
 /** Italic serif eyebrow flanked by red rules, as on the reference design. */
 function Eyebrow({ children, align = "center" }: { children: React.ReactNode; align?: "center" | "left" }) {
@@ -26,9 +26,9 @@ function Eyebrow({ children, align = "center" }: { children: React.ReactNode; al
         align === "center" ? "justify-center" : ""
       }`}
     >
-      <span className="h-px w-12 bg-[#1a6b3d]" />
+      <span className="h-px w-12 bg-[#008187]" />
       {children}
-      <span className="h-px w-12 bg-[#1a6b3d]" />
+      <span className="h-px w-12 bg-[#008187]" />
     </p>
   );
 }
@@ -54,7 +54,7 @@ function FormCard({ heading, children }: { heading: string; children: React.Reac
 /** Green-edged frame with the top-right and bottom-left corners cut, used on every photo of this page. */
 function Cut({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`bg-[#1a6b3d] p-[4px] ${className}`} style={{ clipPath: CUT }}>
+    <div className={`bg-[#008187] p-[4px] ${className}`} style={{ clipPath: CUT }}>
       <div className="overflow-hidden" style={{ clipPath: CUT }}>
         {children}
       </div>
@@ -62,7 +62,7 @@ function Cut({ children, className = "" }: { children: React.ReactNode; classNam
   );
 }
 
-const card = "rounded-2xl border-b-2 border-r-2 border-[#1a6b3d] bg-card";
+const card = "rounded-2xl border-b-2 border-r-2 border-[#008187] bg-card";
 
 export function LandscapingPage({ data }: { data: Industry }) {
   return (
@@ -96,7 +96,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
             <ul className="mt-8 space-y-3">
               {D.hero.bullets.map((b) => (
                 <li key={b} className="flex items-center gap-3 font-medium">
-                  <CheckCircle2 className="h-6 w-6 fill-[#1a6b3d] text-background" />
+                  <CheckCircle2 className="h-6 w-6 fill-[#008187] text-background" />
                   {b}
                 </li>
               ))}
@@ -120,7 +120,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
 
         {/* form band */}
         <div id="estimate" className="mx-auto mt-12 max-w-[1440px] overflow-hidden rounded-3xl border border-border bg-card">
-          <div className="bg-[#1a6b3d] px-6 py-5 text-center text-white">
+          <div className="bg-[#008187] px-6 py-5 text-center text-white">
             <h2 className="text-2xl font-extrabold sm:text-3xl">{D.hero.formHeading}</h2>
           </div>
           <div className="p-6 sm:p-8">
@@ -143,7 +143,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
             <Eyebrow align="left">{D.problem.eyebrow}</Eyebrow>
             <Title className="mt-6">{D.problem.title}</Title>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">{D.problem.body}</p>
-            <div className="my-9 border-t-2 border-dashed border-[#1a6b3d]" />
+            <div className="my-9 border-t-2 border-dashed border-[#008187]" />
             <Eyebrow align="left">{D.problem.philosophyEyebrow}</Eyebrow>
             <h3 className="mt-6 text-2xl font-extrabold sm:text-3xl">{D.problem.philosophyTitle}</h3>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">{D.problem.philosophyBody}</p>
@@ -166,7 +166,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
             <ul className="pointer-events-none absolute bottom-3 right-3 space-y-2 rounded-xl bg-black/65 p-4 text-sm backdrop-blur-sm">
               {D.problem.good.map((g) => (
                 <li key={g} className="flex items-center gap-2.5">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-green-500">
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-teal">
                     <Check className="h-3 w-3 text-white" strokeWidth={3} />
                   </span>
                   {g}
@@ -176,7 +176,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
             <ul className="pointer-events-none absolute bottom-3 left-3 hidden space-y-2 rounded-xl bg-black/65 p-4 text-sm backdrop-blur-sm sm:block">
               {D.problem.bad.map((g) => (
                 <li key={g} className="flex items-center gap-2.5">
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#1a6b3d]">
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[#008187]">
                     <X className="h-3 w-3 text-white" strokeWidth={3} />
                   </span>
                   {g}
@@ -219,7 +219,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
           <div className="text-center">
             <Eyebrow>{D.process.eyebrow}</Eyebrow>
             <Title className="mt-6">{D.process.title}</Title>
-            <span className="mx-auto mt-5 block h-px w-14 bg-[#1a6b3d]" />
+            <span className="mx-auto mt-5 block h-px w-14 bg-[#008187]" />
             <p className="mt-5 text-sm text-muted-foreground sm:text-base">{D.process.intro}</p>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-[1.05fr_1fr]">
@@ -236,7 +236,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
             <div className="grid gap-5 sm:grid-cols-2">
               {D.process.steps.map((s, i) => (
                 <div key={s.title} className={`${card} p-6`}>
-                  <span className="grid h-12 w-12 place-items-center rounded-lg bg-[#1a6b3d] text-2xl font-extrabold text-white">{i + 1}</span>
+                  <span className="grid h-12 w-12 place-items-center rounded-lg bg-[#008187] text-2xl font-extrabold text-white">{i + 1}</span>
                   <h3 className="mt-6 text-lg font-bold">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
                 </div>
@@ -251,14 +251,14 @@ export function LandscapingPage({ data }: { data: Industry }) {
         <div className="mx-auto max-w-[1440px]">
           <div className="text-center">
             <p className="flex items-center justify-center gap-4 font-serif text-lg italic text-foreground/80">
-              <span className="h-px w-12 bg-[#1a6b3d]" />
+              <span className="h-px w-12 bg-[#008187]" />
               {D.proof.eyebrow}
-              <span className="h-px w-12 bg-[#1a6b3d]" />
+              <span className="h-px w-12 bg-[#008187]" />
             </p>
             <h2 className="mt-6 text-3xl font-extrabold uppercase leading-tight sm:text-5xl">
               {D.proof.title.map((t) => (
                 <span key={t} className="block">
-                  <span className="text-[#1a6b3d] dark:text-[#1a6b3d]">{t.split(" ")[0]}</span> {t.split(" ").slice(1).join(" ")}
+                  <span className="text-[#008187] dark:text-[#008187]">{t.split(" ")[0]}</span> {t.split(" ").slice(1).join(" ")}
                 </span>
               ))}
             </h2>
@@ -267,7 +267,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {D.proof.videos.map((v) => (
-              <div key={v.id} className="rounded-2xl border-b-2 border-r-2 border-[#1a6b3d] bg-card p-3 shadow-lg">
+              <div key={v.id} className="rounded-2xl border-b-2 border-r-2 border-[#008187] bg-card p-3 shadow-lg">
                 <YouTubeEmbed id={v.id} title={v.title} />
               </div>
             ))}
@@ -275,7 +275,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {D.proof.reviews.map((r) => (
-              <figure key={r.name} className="flex flex-col rounded-2xl border-b-2 border-r-2 border-[#1a6b3d] bg-card p-5">
+              <figure key={r.name} className="flex flex-col rounded-2xl border-b-2 border-r-2 border-[#008187] bg-card p-5">
                 <div className="flex flex-1 flex-col rounded-xl bg-[var(--panel-2)] p-4 ring-1 ring-border">
                   <div className="flex gap-0.5 text-yellow-400">
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -285,7 +285,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
                   <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{r.text}</blockquote>
                 </div>
                 <figcaption className="mt-4 flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[#1a6b3d] text-sm font-bold text-white">{r.name[0]}</span>
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-[#008187] text-sm font-bold text-white">{r.name[0]}</span>
                   <span>
                     <span className="block text-sm font-semibold">{r.name}</span>
                     <span className="block text-xs text-muted-foreground">{r.when}</span>
@@ -326,7 +326,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
                 <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
                   <h3 className="text-xl font-bold">{s.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  <a href="#estimate" className="mt-5 block rounded-lg bg-[#1a6b3d] py-3.5 text-center text-sm font-bold text-white hover:opacity-90">
+                  <a href="#estimate" className="mt-5 block rounded-lg bg-[#008187] py-3.5 text-center text-sm font-bold text-white hover:opacity-90">
                     Learn More
                   </a>
                 </div>
@@ -349,10 +349,10 @@ export function LandscapingPage({ data }: { data: Industry }) {
             <Title className="mt-6">{D.compare.title}</Title>
             <p className="mx-auto mt-6 max-w-5xl text-sm leading-relaxed text-muted-foreground sm:text-base">{D.compare.body}</p>
           </div>
-          <div className="mt-10 overflow-x-auto rounded-2xl border-b-2 border-r-2 border-[#1a6b3d] bg-card p-1.5 text-foreground">
+          <div className="mt-10 overflow-x-auto rounded-2xl border-b-2 border-r-2 border-[#008187] bg-card p-1.5 text-foreground">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
-                <tr className="bg-[#123f28] text-white">
+                <tr className="bg-[#004e54] text-white">
                   <th className="px-5 py-4 font-bold">What to check</th>
                   <th className="px-5 py-4 font-bold">Why it matters in Richmond</th>
                   <th className="px-5 py-4 font-bold">Rosete</th>
@@ -363,7 +363,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
                   <tr key={a} className={i % 2 ? "bg-foreground/[0.04]" : "bg-foreground/[0.08]"}>
                     <td className="px-5 py-3.5 font-semibold">{a}</td>
                     <td className="px-5 py-3.5">{b}</td>
-                    <td className="px-5 py-3.5 font-bold text-[#1a6b3d] dark:text-[#1a6b3d]">{c}</td>
+                    <td className="px-5 py-3.5 font-bold text-[#008187] dark:text-[#008187]">{c}</td>
                   </tr>
                 ))}
               </tbody>
@@ -378,11 +378,11 @@ export function LandscapingPage({ data }: { data: Industry }) {
           <Eyebrow>{D.founders.eyebrow}</Eyebrow>
           <Title className="mt-6">{D.founders.title}</Title>
           <p className="mt-5 text-sm text-muted-foreground sm:text-base">{D.founders.body}</p>
-          <div className="mt-10 rounded-2xl border-b-2 border-r-2 border-[#1a6b3d] bg-card p-2">
+          <div className="mt-10 rounded-2xl border-b-2 border-r-2 border-[#008187] bg-card p-2">
             <YouTubeEmbed
               id={D.founders.video.id}
               title={D.founders.video.title}
-              poster={<span className="block h-full w-full bg-gradient-to-br from-[#123f28] to-black" />}
+              poster={<span className="block h-full w-full bg-gradient-to-br from-[#004e54] to-black" />}
             />
           </div>
         </div>
@@ -390,14 +390,14 @@ export function LandscapingPage({ data }: { data: Industry }) {
 
       {/* ===== FINANCING ===== */}
       <section id="financing" className="px-6 py-16 lg:px-10 lg:py-20">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 rounded-3xl border-b-2 border-r-2 border-[#1a6b3d] bg-card p-6 sm:p-10 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 rounded-3xl border-b-2 border-r-2 border-[#008187] bg-card p-6 sm:p-10 lg:grid-cols-2">
           <div>
             <Eyebrow align="left">{D.financing.eyebrow}</Eyebrow>
             <Title className="mt-6">{D.financing.title}</Title>
             <p className="mt-5 text-sm text-muted-foreground sm:text-base">{D.financing.body}</p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {D.financing.options.map(([big, small]) => (
-                <div key={big} className="rounded-xl border-b-2 border-r-2 border-[#1a6b3d] p-4">
+                <div key={big} className="rounded-xl border-b-2 border-r-2 border-[#008187] p-4">
                   <p className="text-3xl font-extrabold">{big}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{small}</p>
                 </div>
@@ -427,19 +427,19 @@ export function LandscapingPage({ data }: { data: Industry }) {
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-transparent" />
           <div className="relative grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:p-12">
             <div>
-              <p className="font-serif text-lg italic text-[#1a6b3d] dark:text-[#1a6b3d]">{D.cta.eyebrow}</p>
-              <span className="mt-2 block h-px w-24 bg-[#1a6b3d]" />
+              <p className="font-serif text-lg italic text-[#008187] dark:text-[#008187]">{D.cta.eyebrow}</p>
+              <span className="mt-2 block h-px w-24 bg-[#008187]" />
               <h2 className="mt-6 text-3xl font-extrabold leading-tight sm:text-5xl">{D.cta.title}</h2>
               <p className="mt-5 text-sm font-medium sm:text-base">{D.cta.body}</p>
               <ul className="mt-6 max-w-xs">
                 {D.cta.bullets.map((b) => (
                   <li key={b} className="flex items-center gap-3 border-b border-border py-2 text-sm font-medium last:border-0">
-                    <CheckCircle2 className="h-5 w-5 fill-[#1a6b3d] text-white" />
+                    <CheckCircle2 className="h-5 w-5 fill-[#008187] text-white" />
                     {b}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 inline-flex items-center gap-2 rounded-lg border-b-2 border-r-2 border-[#1a6b3d] bg-[#123f28] px-4 py-2.5 text-sm font-bold text-white">
+              <p className="mt-6 inline-flex items-center gap-2 rounded-lg border-b-2 border-r-2 border-[#008187] bg-[#004e54] px-4 py-2.5 text-sm font-bold text-white">
                 <span className="font-extrabold text-blue-400">G</span> {D.cta.rating}
                 <span className="flex text-yellow-400">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -468,7 +468,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
         <div className="mx-auto max-w-[1300px]">
           <p className="flex items-center gap-4 font-serif text-lg italic text-foreground/90">
             {D.areas.eyebrow}
-            <span className="h-px flex-1 bg-[#1a6b3d]" />
+            <span className="h-px flex-1 bg-[#008187]" />
           </p>
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-2">
             <iframe
@@ -476,7 +476,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
               src={`https://www.google.com/maps?q=${encodeURIComponent(D.brand + " " + D.address)}&output=embed`}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-[420px] w-full rounded-xl border border-[#1a6b3d]/60"
+              className="h-[420px] w-full rounded-xl border border-[#008187]/60"
             />
             <div>
               <Title>{D.areas.title}</Title>
@@ -486,7 +486,7 @@ export function LandscapingPage({ data }: { data: Industry }) {
                   <a
                     key={c}
                     href="#estimate"
-                    className="rounded-full border-b-2 border-r-2 border-[#1a6b3d] px-6 py-3 text-sm font-semibold transition-colors hover:bg-[#1a6b3d] hover:text-white"
+                    className="rounded-full border-b-2 border-r-2 border-[#008187] px-6 py-3 text-sm font-semibold transition-colors hover:bg-[#008187] hover:text-white"
                   >
                     {c}
                   </a>

@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 const EMAIL = "raoasifriyasat@gmail.com";
 
 const field =
-  "h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#1a6b3d]";
+  "h-12 w-full rounded-lg border border-border bg-background px-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-[#008187]";
 
 type Props = {
   services: string[];
@@ -42,8 +42,8 @@ export function LandscapeForm({ services, budgets, button, note, source, layout 
 
   if (sent) {
     return (
-      <div className="flex items-start gap-3 rounded-xl border border-[#1a6b3d]/40 p-4 text-foreground">
-        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#1a6b3d]" />
+      <div className="flex items-start gap-3 rounded-xl border border-[#008187]/40 p-4 text-foreground">
+        <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#008187]" />
         <p className="text-sm text-muted-foreground">
           Your mail app should have opened with the details filled in. Send it and we will reply within 24 hours.
         </p>
@@ -82,7 +82,7 @@ export function LandscapeForm({ services, budgets, button, note, source, layout 
       </div>
       <button
         type="submit"
-        className="h-12 w-full rounded-lg bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] text-sm font-bold text-white transition-transform hover:scale-[1.02]"
+        className="h-12 w-full rounded-lg bg-gradient-to-r from-[#008187] to-[#008187] text-sm font-bold text-white transition-transform hover:scale-[1.02]"
       >
         {button}
       </button>

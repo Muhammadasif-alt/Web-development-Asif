@@ -13,7 +13,7 @@ import "./showcase-marquee.css";
 const WHY_ICONS: LucideIcon[] = [ShieldCheck, Handshake, Sun, Gem];
 const STEP_ICONS: LucideIcon[] = [ClipboardCheck, Handshake, FileText, Hammer, ClipboardList];
 
-const ACCENT = "text-[#1a6b3d] dark:text-[#1a6b3d]";
+const ACCENT = "text-[#008187] dark:text-[#008187]";
 
 /** Story photo: left edge notched inward at the middle. */
 const STORY_CUT = "polygon(0 0, 100% 0, 100% 100%, 0 100%, 9% 50%)";
@@ -23,14 +23,14 @@ const WHY_CUT = "polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%)";
 const CARD_CUT = "polygon(0 0, 100% 0, 100% 100%, 50% 90%, 0 100%)";
 
 const btn =
-  "inline-flex items-center justify-center rounded-full bg-[#1a6b3d] px-8 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90";
+  "inline-flex items-center justify-center rounded-full bg-[#008187] px-8 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="flex items-center gap-3 text-sm text-foreground/90">
-      <span className="h-px w-8 bg-[#1a6b3d]" />
+      <span className="h-px w-8 bg-[#008187]" />
       {children}
-      <span className="h-px w-8 bg-[#1a6b3d]" />
+      <span className="h-px w-8 bg-[#008187]" />
     </p>
   );
 }
@@ -75,7 +75,7 @@ export function RoofingPage({ data }: { data: Industry }) {
         />
         <div className="mx-auto max-w-[1440px] px-6 pb-40 pt-20 lg:px-10 lg:pb-48 lg:pt-28">
           <div className="max-w-2xl">
-            <p className="font-serif text-4xl italic text-[#1a6b3d] sm:text-5xl">{D.hero.script}</p>
+            <p className="font-serif text-4xl italic text-[#008187] sm:text-5xl">{D.hero.script}</p>
             <h1 className="mt-2 text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">{D.hero.title}</h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90">{D.hero.text}</p>
             <a href="#estimate" className={`${btn} mt-8 !bg-white !text-black`}>
@@ -88,7 +88,7 @@ export function RoofingPage({ data }: { data: Industry }) {
       {/* ===== QUOTE BAND (overlaps hero) ===== */}
       <div id="estimate" className="relative z-10 mx-auto -mt-28 max-w-[1300px] px-6 lg:px-10">
         <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-2xl">
-          <div className="bg-[#1a6b3d] px-6 py-5 text-center text-white">
+          <div className="bg-[#008187] px-6 py-5 text-center text-white">
             <h2 className="text-2xl font-extrabold uppercase sm:text-3xl">{D.hero.formHeading}</h2>
           </div>
           <div className="p-6 sm:p-8">
@@ -126,7 +126,7 @@ export function RoofingPage({ data }: { data: Industry }) {
       </section>
 
       {/* ===== TICKER ===== */}
-      <div className="overflow-hidden bg-[#1a6b3d] py-5 text-[#0b1f15]" aria-hidden="true">
+      <div className="overflow-hidden bg-[#008187] py-5 text-[#004e54]" aria-hidden="true">
         <div className="sc-track">
           {[...D.ticker, ...D.ticker, ...D.ticker, ...D.ticker].map((t, i) => (
             <span key={i} className="flex shrink-0 items-center text-xl font-bold sm:text-2xl">
@@ -172,7 +172,7 @@ export function RoofingPage({ data }: { data: Industry }) {
           <Heading className="mt-5" lead={D.why.heading} accent={D.why.accent} />
           <p className="mt-4 max-w-3xl text-sm text-muted-foreground sm:text-base">{D.why.text}</p>
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
-            <div className="bg-[#1a6b3d] pr-1.5" style={{ clipPath: WHY_CUT }}>
+            <div className="bg-[#008187] pr-1.5" style={{ clipPath: WHY_CUT }}>
               <div className="overflow-hidden rounded-3xl" style={{ clipPath: WHY_CUT }}>
                 <Image
                   src={D.why.image}
@@ -189,7 +189,7 @@ export function RoofingPage({ data }: { data: Industry }) {
                 const Icon = WHY_ICONS[i % WHY_ICONS.length];
                 return (
                   <div key={it.title} className="flex items-start gap-5 rounded-2xl border border-border bg-card p-5 sm:p-6">
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#1a6b3d] text-white">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#008187] text-white">
                       <Icon className="h-6 w-6" />
                     </span>
                     <div>
@@ -216,7 +216,7 @@ export function RoofingPage({ data }: { data: Industry }) {
               return (
                 <div key={s.title} className="relative overflow-hidden rounded-3xl border border-border bg-card p-6">
                   <span className="pointer-events-none absolute right-4 top-2 text-7xl font-extrabold text-foreground/5">{i + 1}</span>
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-[#1a6b3d] text-white">
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-[#008187] text-white">
                     <Icon className="h-6 w-6" />
                   </span>
                   <h3 className="mt-6 text-base font-extrabold uppercase leading-snug">{s.title}</h3>
@@ -239,13 +239,13 @@ export function RoofingPage({ data }: { data: Industry }) {
                 <details key={f.q} open={i === 0} className="group rounded-full bg-muted px-7 py-4 open:rounded-3xl">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium sm:text-lg">
                     {f.q}
-                    <span className="text-2xl leading-none text-[#1a6b3d] transition-transform group-open:rotate-45 dark:text-[#1a6b3d]">+</span>
+                    <span className="text-2xl leading-none text-[#008187] transition-transform group-open:rotate-45 dark:text-[#008187]">+</span>
                   </summary>
                   <p className="pb-2 pt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">{f.a}</p>
                 </details>
               ))}
             </div>
-            <div className="flex flex-col items-center justify-center rounded-3xl bg-[#1a6b3d] p-8 text-center text-white lg:min-h-[420px]">
+            <div className="flex flex-col items-center justify-center rounded-3xl bg-[#008187] p-8 text-center text-white lg:min-h-[420px]">
               <h3 className="text-3xl font-extrabold uppercase leading-tight">{D.faq.card.title}</h3>
               <p className="mt-4 text-sm leading-relaxed text-white/90">{D.faq.card.text}</p>
               <a href="#estimate" className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black">
@@ -275,9 +275,9 @@ export function RoofingPage({ data }: { data: Industry }) {
                   <a
                     key={c}
                     href="#estimate"
-                    className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[#1a6b3d]"
+                    className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[#008187]"
                   >
-                    <MapPin className="h-4 w-4 fill-[#1a6b3d] text-[#1a6b3d]" />
+                    <MapPin className="h-4 w-4 fill-[#008187] text-[#008187]" />
                     {c}
                   </a>
                 ))}

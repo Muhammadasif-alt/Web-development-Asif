@@ -13,7 +13,7 @@ const img = {
 /** Content for the e-commerce demo page (components/portfolio/ecommerce-page.tsx). */
 export const ECOMMERCE = {
   brand: "Prime Contract Beds",
-  formServices: ["Web Development", "Web App Development", "Mobile App Development", "E-commerce & Automation", "Marketing & SEO", "Support & Maintenance"],
+  formServices: ["Web Development", "Web App Development", "AI Automation", "E-commerce & Automation", "SEO", "Support & Maintenance"],
   hero: {
     eyebrow: "Built for businesses. Designed for comfort.",
     title: "Quality Beds. Built for Businesses.",

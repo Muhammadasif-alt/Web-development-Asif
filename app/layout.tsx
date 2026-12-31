@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SITE } from "@/lib/site";
+import { StartProjectDialog } from "@/components/site/start-project";
 
 export const metadata: Metadata = {
   // Makes every canonical, OG, and twitter URL on the site absolute.
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Freelance Web Developer & SEO Specialist | Asif.dev",
+    default: "Full-Stack Developer | Web Apps, Laravel, WordPress, Shopify & AI Automation | Asif.dev",
     template: "%s | Asif.dev",
   },
   description: SITE.description,
@@ -21,8 +22,10 @@ export const metadata: Metadata = {
     "Shopify developer",
     "Next.js developer",
     "web development services",
-    "speed optimisation",
+    "AI automation",
     "e-commerce development",
+    "website rescue",
+    "website maintenance",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -30,13 +33,13 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     locale: "en_US",
     url: SITE.url,
-    title: "Freelance Web Developer & SEO Specialist | Asif.dev",
+    title: "Full-Stack Developer | Web Apps, Laravel, WordPress, Shopify & AI Automation | Asif.dev",
     description: SITE.description,
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: SITE.jobTitle }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Freelance Web Developer & SEO Specialist | Asif.dev",
+    title: "Full-Stack Developer | Web Apps, Laravel, WordPress, Shopify & AI Automation | Asif.dev",
     description: SITE.description,
     images: ["/og.jpg"],
   },
@@ -72,6 +75,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full antialiased">
         {children}
+        <StartProjectDialog />
       </body>
     </html>
   );

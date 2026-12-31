@@ -9,15 +9,15 @@ import { IntroSplit } from "@/components/portfolio/intro-split";
 
 const SERVICES = [
   { title: "Web Development", href: "/services/web-development" },
-  { title: "Marketing & SEO", href: "/services/marketing" },
-  { title: "E-commerce & Automation", href: "/services/ecommerce" },
-  { title: "Support & Maintenance", href: "/services/support-maintenance" },
+  { title: "SEO", href: "/services/seo" },
+  { title: "AI Automation & Agents", href: "/services/ai-automation" },
+  { title: "Maintenance & Support", href: "/services/maintenance-support" },
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1a6b3d]">
-      <span className="h-2 w-2 rounded-full bg-[#1a6b3d]" />
+    <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#008187]">
+      <span className="h-2 w-2 rounded-full bg-[#008187]" />
       {children}
     </p>
   );
@@ -77,7 +77,7 @@ export function LocationPage({ data }: { data: LocationData }) {
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {data.points.map((p, i) => (
                 <div key={p.title} className="rounded-2xl border border-border bg-card p-6">
-                  <span className="font-mono text-sm font-bold text-[#1a6b3d]">0{i + 1}</span>
+                  <span className="font-mono text-sm font-bold text-[#008187]">0{i + 1}</span>
                   <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
                 </div>
@@ -88,8 +88,8 @@ export function LocationPage({ data }: { data: LocationData }) {
 
         {/* ===== LOCAL NOTE ===== */}
         <section className="px-6 py-16 lg:px-10 lg:py-20">
-          <div className="mx-auto flex max-w-3xl items-start gap-4 rounded-3xl border border-[#1a6b3d]/25 bg-[#1a6b3d]/5 p-8">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#1a6b3d]/25 bg-[#1a6b3d]/10 text-[#1a6b3d]">
+          <div className="mx-auto flex max-w-3xl items-start gap-4 rounded-3xl border border-[#008187]/25 bg-[#008187]/5 p-8">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#008187]/25 bg-[#008187]/10 text-[#008187]">
               <MapPin className="h-5 w-5" />
             </span>
             <div>
@@ -113,10 +113,10 @@ export function LocationPage({ data }: { data: LocationData }) {
                 <Link
                   key={s.href}
                   href={s.href}
-                  className="group flex items-center justify-between rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-[#1a6b3d]/50"
+                  className="group flex items-center justify-between rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-[#008187]/50"
                 >
                   <span className="font-bold">{s.title}</span>
-                  <ArrowRight className="h-4 w-4 text-[#1a6b3d] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-4 w-4 text-[#008187] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               ))}
             </div>
@@ -138,7 +138,7 @@ export function LocationPage({ data }: { data: LocationData }) {
                   key={f.q}
                   className="group overflow-hidden rounded-xl border border-border [&_summary::-webkit-details-marker]:hidden"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 bg-card px-5 py-4 text-sm font-semibold text-foreground transition-colors group-open:bg-[#1a6b3d] group-open:text-white sm:text-base">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 bg-card px-5 py-4 text-sm font-semibold text-foreground transition-colors group-open:bg-[#008187] group-open:text-white sm:text-base">
                     {f.q}
                     <span className="text-lg transition-transform group-open:rotate-45">+</span>
                   </summary>
@@ -151,13 +151,13 @@ export function LocationPage({ data }: { data: LocationData }) {
 
         {/* ===== CTA ===== */}
         <section className="px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-[#1a6b3d]/30 bg-gradient-to-b from-[var(--panel-2)] to-[var(--panel)] p-10 text-center sm:p-14">
+          <div className="mx-auto max-w-4xl rounded-3xl border border-[#008187]/30 bg-gradient-to-b from-[var(--panel-2)] to-[var(--panel)] p-10 text-center sm:p-14">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{data.cta.heading}</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{data.cta.body}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-8 py-4 text-sm font-bold text-white transition-transform hover:scale-105"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#008187] to-[#008187] px-8 py-4 text-sm font-bold text-white transition-transform hover:scale-105"
               >
                 Start your project
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

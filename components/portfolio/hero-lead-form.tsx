@@ -16,7 +16,7 @@ const BUDGETS = [
 
 /* Shared field look: soft filled inputs that light up with a green ring on focus. */
 const base =
-  "w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-sm text-neutral-900 outline-none transition-[border-color,box-shadow,background-color] placeholder:text-neutral-400 focus:border-[#1a6b3d] focus:bg-white focus:ring-4 focus:ring-[#1a6b3d]/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.07]";
+  "w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-sm text-neutral-900 outline-none transition-[border-color,box-shadow,background-color] placeholder:text-neutral-400 focus:border-[#008187] focus:bg-white focus:ring-4 focus:ring-[#008187]/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-white/35 dark:focus:bg-white/[0.07]";
 const field = `${base} h-11`;
 
 const label = "block text-xs font-semibold text-neutral-700 dark:text-white/70";
@@ -62,15 +62,15 @@ export function HeroLeadForm({
   };
 
   return (
-    <div className="relative w-full overflow-hidden rounded-[1.75rem] border bg-white p-6 shadow-2xl shadow-[#1a6b3d]/15 dark:bg-[#0b0f0d] dark:shadow-black/50 sm:p-8">
+    <div className="relative w-full overflow-hidden rounded-[1.75rem] border bg-white p-6 shadow-2xl shadow-[#008187]/15 dark:bg-[#0a1428] dark:shadow-black/50 sm:p-8">
       {/* soft brand glow in the card's top corner */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#1a6b3d]/12 blur-3xl dark:bg-[#1a6b3d]/30"
+        className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#008187]/12 blur-3xl dark:bg-[#008187]/30"
       />
       <div className="relative flex items-start justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#1a6b3d] text-white shadow-lg shadow-[#1a6b3d]/30">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#008187] text-white shadow-lg shadow-[#008187]/30">
             <BriefcaseBusiness className="h-6 w-6" strokeWidth={2} />
           </span>
           <div>
@@ -78,15 +78,15 @@ export function HeroLeadForm({
             <p className="mt-1 text-xs leading-relaxed text-neutral-600 dark:text-white/60">{subheading}</p>
           </div>
         </div>
-        <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[#1a6b3d]/10 px-3 py-1 text-[11px] font-bold text-[#1a6b3d] dark:bg-white/10 dark:text-white sm:inline-flex">
+        <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[#008187]/10 px-3 py-1 text-[11px] font-bold text-[#008187] dark:bg-white/10 dark:text-white sm:inline-flex">
           <Clock3 className="h-3.5 w-3.5" />
           24h reply
         </span>
       </div>
 
       {sent ? (
-        <div className="relative mt-6 flex items-start gap-3 rounded-xl bg-[#1a6b3d]/10 p-4">
-          <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#1a6b3d]" />
+        <div className="relative mt-6 flex items-start gap-3 rounded-xl bg-[#008187]/10 p-4">
+          <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#008187]" />
           <p className="text-sm text-neutral-700 dark:text-white/80">
             Your mail app should have opened with the details filled in. Send it and I will reply
             within 24 hours.
@@ -169,7 +169,7 @@ export function HeroLeadForm({
 
           <button
             type="submit"
-            className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] py-3.5 text-sm font-bold text-white transition-transform hover:scale-[1.02]"
+            className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#008187] to-[#008187] py-3.5 text-sm font-bold text-white transition-transform hover:scale-[1.02]"
           >
             {cta}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -177,7 +177,7 @@ export function HeroLeadForm({
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-neutral-500 dark:text-white/45">
             {["Free quote", "No spam", "Reply within 24h"].map((t) => (
               <span key={t} className="inline-flex items-center gap-1">
-                <Check className="h-3 w-3 text-[#1a6b3d]" strokeWidth={3} />
+                <Check className="h-3 w-3 text-[#008187]" strokeWidth={3} />
                 {t}
               </span>
             ))}

@@ -12,10 +12,10 @@ import type { Industry } from "@/lib/industries-data";
 const PERK_ICONS = [Truck, ShieldCheck, BadgeCheck, Headphones];
 const STAT_ICONS = [Building2, BedDouble, ShieldCheck, Check];
 
-const GREEN = "bg-[#1a6b3d]";
+const GREEN = "bg-[#008187]";
 const btnSolid = `inline-flex items-center gap-2 rounded-md ${GREEN} px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90`;
 const btnLine =
-  "inline-flex items-center gap-2 rounded-md border border-[#1a6b3d] px-6 py-3 text-sm font-bold text-[#1a6b3d] transition-colors hover:bg-[#1a6b3d] hover:text-white dark:border-[#1a6b3d] dark:text-[#1a6b3d] dark:hover:bg-[#1a6b3d] dark:hover:text-[#0b1f15]";
+  "inline-flex items-center gap-2 rounded-md border border-[#008187] px-6 py-3 text-sm font-bold text-[#008187] transition-colors hover:bg-[#008187] hover:text-white dark:border-[#008187] dark:text-[#008187] dark:hover:bg-[#008187] dark:hover:text-[#004e54]";
 
 export function EcommercePage({ data }: { data: Industry }) {
   return (
@@ -42,7 +42,7 @@ export function EcommercePage({ data }: { data: Industry }) {
       {/* ===== HERO ===== */}
       <section className="grid bg-muted/50 lg:grid-cols-2">
         <div className="flex flex-col justify-center px-6 py-14 lg:py-16 lg:pl-[max(2.5rem,calc((100vw-1300px)/2))] lg:pr-12">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#1a6b3d] dark:text-[#1a6b3d] sm:text-sm">{D.hero.eyebrow}</p>
+          <p className="text-xs font-bold uppercase tracking-wide text-[#008187] dark:text-[#008187] sm:text-sm">{D.hero.eyebrow}</p>
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">{D.hero.title}</h1>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">{D.hero.text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -72,7 +72,7 @@ export function EcommercePage({ data }: { data: Industry }) {
               const Icon = STAT_ICONS[i];
               return (
                 <div key={s.label} className="flex flex-col items-center gap-1">
-                  <Icon className="h-6 w-6 text-[#1a6b3d] sm:h-8 sm:w-8" />
+                  <Icon className="h-6 w-6 text-[#008187] sm:h-8 sm:w-8" />
                   <p className="text-lg font-semibold sm:text-2xl">{s.value}</p>
                   <p className="text-[10px] uppercase tracking-wide text-white/80 sm:text-xs">{s.label}</p>
                 </div>
@@ -153,7 +153,7 @@ export function EcommercePage({ data }: { data: Industry }) {
           <p className="mt-3 text-center text-sm text-muted-foreground">{D.reviews.text}</p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {D.reviews.items.map((r) => (
-              <figure key={r.name} className="rounded-xl border border-border border-t-4 border-t-[#1a6b3d] bg-card p-7 shadow-sm">
+              <figure key={r.name} className="rounded-xl border border-border border-t-4 border-t-[#008187] bg-card p-7 shadow-sm">
                 <div className="flex gap-1 text-amber-400">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" />
@@ -165,10 +165,10 @@ export function EcommercePage({ data }: { data: Industry }) {
                   <span className="text-sm">
                     <b className="block">{r.name}</b>
                     <span className="block text-xs text-muted-foreground">{r.role}</span>
-                    <span className="block text-xs text-[#1a6b3d] dark:text-[#1a6b3d]">{r.org}</span>
+                    <span className="block text-xs text-[#008187] dark:text-[#008187]">{r.org}</span>
                   </span>
                 </figcaption>
-                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#1a6b3d]/10 px-3 py-1 text-xs font-medium text-[#1a6b3d] dark:text-[#1a6b3d]">
+                <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#008187]/10 px-3 py-1 text-xs font-medium text-[#008187] dark:text-[#008187]">
                   <Check className="h-3.5 w-3.5" /> Verified Purchase
                 </p>
               </figure>
@@ -181,7 +181,7 @@ export function EcommercePage({ data }: { data: Industry }) {
       <section id="enquiry" className="px-6 pb-16 lg:px-10 lg:pb-20">
         <div
           className="relative mx-auto max-w-[1440px] overflow-hidden rounded-3xl bg-black text-white shadow-2xl"
-          style={{ "--sc-accent": "#1a6b3d" } as React.CSSProperties}
+          style={{ "--sc-accent": "#008187" } as React.CSSProperties}
         >
           <Image src={D.hero.image} alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50" />
@@ -208,18 +208,18 @@ export function EcommercePage({ data }: { data: Industry }) {
       <section id="faq" className="px-6 pb-20 lg:px-10 lg:pb-28">
         <div className="mx-auto grid max-w-[1300px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <span className="inline-flex items-center rounded-lg border border-[#1a6b3d] bg-[#1a6b3d]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#1a6b3d] dark:text-[#1a6b3d]">
+            <span className="inline-flex items-center rounded-lg border border-[#008187] bg-[#008187]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#008187] dark:text-[#008187]">
               FAQs
             </span>
             <h2 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">
-              {D.faq.lead} <span className="text-[#1a6b3d] dark:text-[#1a6b3d]">{D.faq.accent}</span>
+              {D.faq.lead} <span className="text-[#008187] dark:text-[#008187]">{D.faq.accent}</span>
             </h2>
             <div className="mt-10 space-y-3">
               {data.faqs.map((f, i) => (
                 <details key={f.q} open={i === 0} className="group rounded-xl border border-border bg-card px-5 py-4">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold sm:text-base">
                     {f.q}
-                    <span className="text-xl leading-none text-[#1a6b3d] transition-transform group-open:rotate-45 dark:text-[#1a6b3d]">+</span>
+                    <span className="text-xl leading-none text-[#008187] transition-transform group-open:rotate-45 dark:text-[#008187]">+</span>
                   </summary>
                   <p className="pb-1 pt-4 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
                 </details>

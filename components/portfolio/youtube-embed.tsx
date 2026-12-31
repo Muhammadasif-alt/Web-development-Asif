@@ -44,7 +44,7 @@ export function YouTubeEmbed({ id, title, poster, className = "" }: Props) {
               className="h-full w-full object-cover"
             />
           )}
-          <span className="absolute left-1/2 top-1/2 grid h-14 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-[#1a6b3d] text-white shadow-lg transition-transform group-hover:scale-110">
+          <span className="absolute left-1/2 top-1/2 grid h-14 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl bg-[#008187] text-white shadow-lg transition-transform group-hover:scale-110">
             <Play className="h-6 w-6 fill-current" />
           </span>
         </button>

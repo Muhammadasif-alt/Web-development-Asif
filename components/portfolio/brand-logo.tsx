@@ -31,7 +31,7 @@ export function BrandLogo({
         {/* triangle mark */}
         <path
           d="M36 8 L64 58 H8 Z"
-          stroke="#1a6b3d"
+          stroke="#008187"
           strokeWidth="8.5"
           strokeLinejoin="round"
         />
@@ -49,7 +49,7 @@ export function BrandLogo({
         <span className={`text-[0.95em] font-extrabold tracking-tight ${ink}`}>
           Web Development
         </span>
-        <span className={`mt-[0.28em] text-[0.62em] font-bold uppercase tracking-[0.14em] ${onDark ? "text-[#1a6b3d]" : "text-[#1a6b3d]"}`}>
+        <span className={`mt-[0.28em] text-[0.62em] font-bold uppercase tracking-[0.14em] ${onDark ? "text-[#008187]" : "text-[#008187]"}`}>
           By Asif
         </span>
       </span>

@@ -86,7 +86,7 @@ export function HomeWork({ header }: { header: React.ReactNode }) {
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black from-30% via-black/75 to-black/0" />
 
-                <span className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full border bg-black/40 text-white backdrop-blur-sm transition-colors group-hover:bg-[#1a6b3d]">
+                <span className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full border bg-black/40 text-white backdrop-blur-sm transition-colors group-hover:bg-[#008187]">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
 
@@ -123,7 +123,7 @@ export function HomeWork({ header }: { header: React.ReactNode }) {
             </span>
             <div className="h-px flex-1 max-w-xs bg-border">
               <div
-                className="h-px bg-[#1a6b3d] transition-all duration-700"
+                className="h-px bg-[#008187] transition-all duration-700"
                 style={{ width: `${((index + 1) / steps) * 100}%` }}
               />
             </div>

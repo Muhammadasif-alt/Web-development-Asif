@@ -1,122 +1,72 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Zap,
-  Search,
-  MessageSquare,
-  Gauge,
-  ShieldCheck,
-  BadgeCheck,
-  MessagesSquare,
-  Tag,
-  Code2,
-  TestTube2,
-  LifeBuoy,
-} from "lucide-react";
-import { HireHero } from "@/components/portfolio/hire-hero";
-import { HireFooter } from "@/components/portfolio/hire-footer";
-import { ProcessTimeline, type ProcessStep } from "@/components/portfolio/process-timeline";
+import { ArrowRight, Check } from "lucide-react";
+
+import { PROJECTS } from "@/lib/projects-data";
+import { SERVICES } from "@/lib/services";
+import { SITE } from "@/lib/site";
+import { breadcrumbSchema, faqSchema, personSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/json-ld";
-import { personSchema, breadcrumbSchema } from "@/lib/schema";
-import { IntroSplit } from "@/components/portfolio/intro-split";
+import { Navbar } from "@/components/site/navbar";
+import { Footer } from "@/components/site/footer";
+import { ContactCta } from "@/components/site/contact-cta";
+import { Faq } from "@/components/site/faq";
+import { StartProjectButton } from "@/components/site/start-project";
+import { HeroVideo } from "@/components/site/hero-video";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "About Asif | Freelance Web Developer and SEO Specialist",
+  title: "About Asif Rao — Full-Stack Developer & SEO Specialist",
   description:
-    "Meet Asif, a freelance web developer and SEO specialist with 5+ years building fast, search-ready websites and stores for clients across the US, UK, UAE, and Pakistan.",
+    "Asif Rao is a full-stack developer and SEO specialist with 5+ years of experience building websites, stores and SaaS platforms for businesses in the US, UK, Australia, the UAE and Pakistan.",
   alternates: { canonical: "/about" },
   openGraph: {
-    images: ["/og.jpg"],
-    title: "About Asif | Web Developer and SEO Specialist",
+    title: "About Asif Rao | Asif.dev",
     description:
-      "Meet Asif, a freelance web developer and SEO specialist with 5+ years building fast, search-ready websites and stores for clients across the US, UK, UAE, and Pakistan.",
+      "5+ years building websites, online stores and platforms — one developer, full stack, no hand-offs.",
+    url: `${SITE.url}/about`,
+    type: "profile",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Asif Rao — Full-Stack Developer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Asif Rao | Asif.dev",
+    description:
+      "5+ years building websites, online stores and platforms — one developer, full stack, no hand-offs.",
+    images: ["/og.jpg"],
   },
 };
 
-const PRINCIPLES = [
+const ABOUT_FAQS = [
   {
-    icon: Zap,
-    title: "Performance first",
-    desc: "If it is not fast, nothing else matters.",
+    q: "Where are you based, and which countries do you work with?",
+    a: "I am based in Bahawalpur, Pakistan, and work 100% remote with businesses in the US, UK, Australia, the UAE and Pakistan. Replies come within 24 hours, and calls are scheduled around your timezone.",
   },
   {
-    icon: Search,
-    title: "SEO built in",
-    desc: "Structure, schema, and Core Web Vitals from the first line of code.",
+    q: "How much experience do you have?",
+    a: "5+ years as a full-stack developer and SEO specialist, including 50+ projects delivered for US businesses through my company and employer work — from landscaping sites to legal and immigration SaaS platforms.",
   },
   {
-    icon: MessageSquare,
-    title: "Clear communication",
-    desc: "You always know what is happening and what it costs.",
-  },
-];
-
-const STACK_GROUPS = [
-  {
-    title: "Web Development",
-    items: ["WordPress", "Elementor", "Shopify", "WooCommerce", "PHP", "Laravel", "Python", "MERN Stack", "Next.js", "Tailwind CSS"],
+    q: "What services do you offer?",
+    a: "Three core services — web development, SEO, and AI automation and agents — plus website rescue and maintenance support. Each service has its own page on this site with what is included.",
   },
   {
-    title: "SEO and Marketing",
-    items: ["Technical SEO", "On-page SEO", "Local SEO", "Schema & structured data", "Core Web Vitals", "Search Console", "GA4", "Meta Ads"],
+    q: "How do we start a project?",
+    a: "Tap Start a project anywhere on this site and answer three quick steps — your details, the services you need and your budget. I reply within 24 hours with a clear plan and a fixed quote before any work starts.",
   },
   {
-    title: "Automation and Integration",
-    items: ["GHL", "Zapier", "Make", "Payment gateways", "API integration", "CRM setup"],
+    q: "Do you offer support after launch?",
+    a: "Yes. Maintenance plans cover updates, backups, security, monitoring and small changes, handled by me directly — the developer who built your site.",
   },
 ];
 
-const PROCESS: ProcessStep[] = [
-  {
-    icon: MessagesSquare,
-    title: "We talk first",
-    desc: "I learn your goals, your users, and your deadline before I quote a single number.",
-  },
-  {
-    icon: Tag,
-    title: "You get a fixed price",
-    desc: "One clear number with the scope written down. No hourly meter, no scope-creep bills.",
-  },
-  {
-    icon: Code2,
-    title: "I build clean",
-    desc: "Semantic, SEO-ready code that search engines and the next developer both understand.",
-  },
-  {
-    icon: TestTube2,
-    title: "We test everything",
-    desc: "Across devices, browsers, and screen sizes before anything goes anywhere near live.",
-  },
-  {
-    icon: LifeBuoy,
-    title: "I stay available",
-    desc: "Clear updates throughout the build, and real support after launch day.",
-  },
+const STACK = [
+  "WordPress", "Shopify", "WooCommerce", "Elementor", "Laravel", "PHP",
+  "Next.js", "React", "Node.js", "Express", "TypeScript", "MongoDB",
+  "PostgreSQL", "Tailwind CSS", "SEO", "AI Automation",
 ];
-
-const NUMBERS = [
-  ["50+", "Websites and stores shipped"],
-  ["5+", "Years building for the web"],
-  ["200%+", "Average organic traffic growth"],
-  ["24h", "Reply time, every day"],
-];
-
-const VALUES = [
-  { icon: ShieldCheck, title: "Honesty", desc: "If you do not need something, I will tell you, even if it means a smaller invoice." },
-  { icon: Gauge, title: "Speed", desc: "Every site I ship is tuned to pass Core Web Vitals." },
-  { icon: BadgeCheck, title: "Ownership", desc: "I take responsibility from the first message to long after launch." },
-  { icon: MessageSquare, title: "Clarity", desc: "Plain language, fixed quotes, and no jargon walls." },
-];
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1a6b3d] dark:text-[#1a6b3d]">
-      <span className="h-2 w-2 rounded-full bg-[#1a6b3d] dark:bg-[#1a6b3d]" />
-      {children}
-    </p>
-  );
-}
 
 export default function AboutPage() {
   return (
@@ -128,251 +78,255 @@ export default function AboutPage() {
             { name: "Home", path: "/" },
             { name: "About", path: "/about" },
           ]),
+          faqSchema(ABOUT_FAQS),
         ]}
       />
-      <HireHero
-        form={{
-          heading: "Get Your Free Quote",
-          subheading: "Tell me the goal and I will come back with a plan and a fixed price.",
-          source: "About page",
-        }}
-        bgImage="/About.png"
-        small="About Me"
-        title="The developer behind the builds"
-        taglineTitle="Hi, I'm Asif, a web developer and SEO specialist."
-        taglineText="I build fast, search-ready websites and stores that rank on Google and turn visitors into clients. Clean code, honest advice, and work that performs in the real world."
-        primaryCta={{ label: "Start your project", href: "/contact" }}
-        secondaryCta={{ label: "View my work", href: "/projects" }}
-      />
+      <Navbar />
+      <main>
+        {/* ===== ABOUT HERO — black blazer video, light teal gradient on text side ===== */}
+        <section className="relative overflow-hidden bg-teal-deep">
+          <HeroVideo
+            src="/asif-about-blazer.mp4"
+            poster="/asif-about-blazer-poster.jpg"
+            className="object-[72%_center] lg:object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(100deg,rgba(0,64,70,0.92)_0%,rgba(0,98,104,0.78)_45%,rgba(0,129,135,0.45)_78%,rgba(0,129,135,0.20)_100%)]"
+          />
+          <div className="relative mx-auto w-full max-w-[1440px] px-5 py-20 lg:px-10 lg:py-28">
+            <p className="text-sm font-bold tracking-[0.2em] text-mint-light uppercase">About me</p>
+            <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white [text-shadow:0_2px_20px_rgba(0,64,70,0.85)] lg:text-6xl">
+              Hi, I&apos;m Asif — a developer who ships.
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_14px_rgba(0,64,70,0.85)]">
+              Full-stack developer and SEO specialist based in Bahawalpur,
+              Pakistan, working with businesses in the US, UK, Australia, the
+              UAE and Pakistan — 100% remote, replies within 24 hours.
+            </p>
+            <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
+              {[
+                ["5+", "Years of experience"],
+                ["50+", "Projects delivered"],
+                [`${PROJECTS.length}`, "Live projects listed here"],
+                ["24h", "Reply time"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dd className="text-3xl font-extrabold text-white">{value}</dd>
+                  <dt className="mt-1 text-sm text-white/60">{label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
 
-      <main className="bg-background text-foreground">
-        {/* ===== 2. QUICK INTRO ===== */}
-        <IntroSplit
-          eyebrow="In short"
-          heading="Five years of building sites that earn their keep"
-          body={[
-            "For the past 5+ years I have helped businesses across the US, UK, UAE, and Pakistan launch websites that load fast, rank well, and actually bring in leads.",
-            "I work across WordPress, Shopify, Laravel, Python, the MERN stack, and Next.js, and I pick the right stack for the job instead of forcing every project into the same template.",
-          ]}
-          image="/About.png"
-        >
-          <p className="mt-8 rounded-2xl border border-[#1a6b3d]/30 bg-[#1a6b3d]/10 px-6 py-4 text-base font-semibold text-[#14532b] dark:text-white">
-            One developer, start to finish, with SEO and speed built into every build.
-          </p>
-        </IntroSplit>
-
-        {/* ===== 3. MY STORY ===== */}
-        <section className="dark bg-black px-6 py-20 text-foreground lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-[1440px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div className="order-2 lg:order-1">
-              <Eyebrow>The Journey</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                How I got here
-              </h2>
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-                <p>
-                  I started the way most self-taught developers do, building small WordPress sites and
-                  fixing broken ones for anyone who would let me. What kept me going was a simple
-                  frustration: most websites looked fine but performed terribly. Slow load times, no
-                  SEO, no real strategy behind them.
-                </p>
-                <p>
-                  So I went deeper. I learned to write clean, semantic code, to build custom themes
-                  instead of drag-and-drop clutter, and to treat SEO and speed as part of development,
-                  not an afterthought. Over time I moved from single pages to full custom web apps in
-                  Laravel, Next.js, and the MERN stack, and from one-off fixes to long-term
-                  partnerships with agencies and business owners.
-                </p>
-                <p>
-                  Today I ship fast, SEO-ready websites and stores for clients around the world. The
-                  mission has not changed since day one: build sites that are quick, that rank, and
-                  that earn their keep.
-                </p>
-              </div>
-            </div>
-            <div className="order-1 lg:order-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/asif-about.webp"
-                alt="Asif — freelance web developer"
-                className="w-full rounded-2xl border border-border object-cover"
+        <section className="bg-white">
+          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
+            <div className="overflow-hidden rounded-2xl">
+              <Image
+                src="/desk-code.png"
+                alt="A developer workspace with code on screen"
+                width={1536}
+                height={1024}
+                className="aspect-[3/2] w-full object-cover"
               />
             </div>
+            <div>
+              <h2 className="text-3xl font-extrabold tracking-tight text-teal lg:text-4xl">
+                The right tool for every project
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                For 5+ years I have built web apps, online stores and business
+                websites — including 50+ projects delivered for US businesses
+                through my company and employer work. I work across the full
+                stack: React, Node and Laravel for custom products; WordPress
+                and Shopify for content and commerce. Every project gets the
+                right tool instead of being forced into the same one.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                I focus on what moves your numbers: fast pages, solid search
+                rankings, clean code and interfaces that turn visitors into
+                clients. You always know what is being built, why, and what it
+                costs — no black box, no bloated templates.
+              </p>
+              <ul className="mt-7 space-y-3">
+                {[
+                  "One developer for design, front-end, back-end and deployment",
+                  "Fixed quote before work starts, progress visible every week",
+                  "SEO and speed built in from day one, never an extra",
+                  "Support after launch from the person who built the site",
+                ].map((point) => (
+                  <li key={point} className="flex gap-3 leading-relaxed text-teal">
+                    <Check className="mt-1 size-5 shrink-0 text-mint" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* ===== 4. MY APPROACH ===== */}
-        <section className="bg-[var(--panel-2)] px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-[1440px]">
-            <div className="max-w-2xl">
-              <Eyebrow>How I Think</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                The right tool for the job, every time
+        <section className="bg-mist">
+          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-20">
+            <h2 className="text-3xl font-extrabold tracking-tight text-teal lg:text-4xl">
+              What I work with
+            </h2>
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              {STACK.map((t) => (
+                <Badge key={t} variant="outline" className="border-teal/20 bg-white px-4 py-1.5 text-sm font-semibold text-teal">
+                  {t}
+                </Badge>
+              ))}
+            </div>
+
+            <h2 className="mt-16 text-3xl font-extrabold tracking-tight text-teal lg:text-4xl">
+              How I can help
+            </h2>
+            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {SERVICES.map((s) => (
+                <div key={s.slug} className="border-t-2 border-mint pt-5">
+                  <s.icon className="size-7 text-mint" />
+                  <h3 className="mt-3 text-xl font-extrabold text-teal">{s.name}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.tagline}</p>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="mt-3 inline-flex items-center gap-1.5 font-semibold text-teal underline decoration-mint decoration-2 underline-offset-4 hover:text-mint"
+                  >
+                    Explore service <ArrowRight className="size-4" />
+                  </Link>
+                </div>
+              ))}
+              <div className="border-t-2 border-teal pt-5">
+                <h3 className="text-xl font-extrabold text-teal">See the work</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
+                  {PROJECTS.length} live projects — landscaping, legal tech,
+                  immigration, e-commerce and web apps.
+                </p>
+                <Button asChild className="mt-4 bg-teal font-semibold text-white hover:bg-teal-deep">
+                  <Link href="/projects">
+                    All work <ArrowRight />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        {/* ===== HOW I WORK ===== */}
+        <section className="bg-white">
+          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
+            <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">How I work</p>
+            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
+              Clear scope, fixed quote, visible progress
+            </h2>
+            <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {[
+                ["1. Tell me the goal", "Use the Start a project form or WhatsApp. Tell me the problem, the services you need and your budget — three quick steps."],
+                ["2. Plan & fixed quote", "Within 24 hours you get a clear plan, timeline and one fixed quote. No open-ended hourly billing, no surprises."],
+                ["3. Build in the open", "Work happens in stages on a live preview link, so you see real progress and comment before anything goes live."],
+                ["4. Launch & support", "Testing, go-live and a clean handover — then maintenance and support from the person who built it."],
+              ].map(([title, desc]) => (
+                <div key={title} className="border-t-2 border-mint pt-5">
+                  <h3 className="text-xl font-extrabold text-teal">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ===== WHY WORK WITH ME ===== */}
+        <section className="bg-teal-gradient-deep">
+          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
+            <div>
+              <p className="text-sm font-bold tracking-[0.2em] text-mint-light uppercase">Why work with me</p>
+              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
+                You deal with the developer, not a sales layer
               </h2>
-              <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-                A lot of freelancers sell you one stack and bend your project to fit it. I do the
-                opposite. I start with your goal, your audience, and your budget, then choose the
-                platform and approach that fit. WordPress for content-heavy sites. Shopify for stores.
-                Custom Next.js or Laravel when speed and scale matter. The tech serves the goal, never
-                the other way around.
+              <p className="mt-5 text-lg leading-relaxed text-white/80">
+                No account managers, no hand-offs, no black box. The person who
+                quotes your project is the person who designs, builds, ranks
+                and supports it — and tells you honestly when something is not
+                worth your money.
+              </p>
+              <StartProjectButton size="lg" className="mt-8 h-12 bg-white px-7 text-base font-bold text-teal-deep hover:bg-mint-soft">
+                Start a project <ArrowRight />
+              </StartProjectButton>
+            </div>
+            <ul className="space-y-5">
+              {[
+                ["Full stack, one person", "Design, front-end, back-end, SEO, ads, security and deployment — nothing falls between teams."],
+                ["Honest scope & pricing", "Fixed quote before work starts. If a cheaper route does the job, I will say so."],
+                ["Built to perform", "Fast loads, clean code, schema and Core Web Vitals from day one — never sold as an extra."],
+                ["Support after launch", "Updates, backups, security and small changes handled monthly, replies within 24 hours."],
+              ].map(([title, desc]) => (
+                <li key={title} className="flex gap-3">
+                  <Check className="mt-1 size-5 shrink-0 text-mint-light" />
+                  <span>
+                    <span className="block text-lg font-extrabold text-white">{title}</span>
+                    <span className="mt-1 block leading-relaxed text-white/75">{desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ===== INDUSTRIES & NUMBERS ===== */}
+        <section className="bg-white">
+          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
+            <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">Industries</p>
+            <h2 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
+              Trades, stores and platforms — built around how each one sells
+            </h2>
+            <div className="mt-10 flex flex-wrap gap-2.5">
+              {[
+                "Landscaping & roofing", "Construction", "Legal tech", "Immigration",
+                "E-commerce & retail", "Real estate", "Healthcare", "Education",
+                "Accounting & finance", "Home services", "SaaS platforms", "Local businesses",
+              ].map((t) => (
+                <Badge key={t} variant="outline" className="border-teal/20 bg-mist px-4 py-1.5 text-sm font-semibold text-teal">
+                  {t}
+                </Badge>
+              ))}
+            </div>
+            <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-teal/15 pt-10 lg:grid-cols-4">
+              {[
+                ["5+", "Years of experience"],
+                ["50+", "Projects delivered"],
+                [`${PROJECTS.length}`, "Live projects listed here"],
+                ["24h", "Reply time, fixed quote"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dd className="text-4xl font-extrabold text-teal">{value}</dd>
+                  <dt className="mt-1 font-semibold text-muted-foreground">{label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ===== ABOUT FAQ ===== */}
+        <section className="bg-mist">
+          <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:px-10 lg:py-24">
+            <div>
+              <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">FAQ</p>
+              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal">
+                Questions about working with me
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+                Anything else on your mind? Start a project or send a message —
+                I reply within 24 hours.
               </p>
             </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-3">
-              {PRINCIPLES.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <div key={p.title} className="rounded-2xl border border-border bg-card p-6">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl border border-[#1a6b3d]/25 bg-[#1a6b3d]/10 text-[#1a6b3d]">
-                      <Icon className="h-6 w-6" strokeWidth={1.75} />
-                    </span>
-                    <h3 className="mt-5 text-lg font-bold">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
+            <Faq items={ABOUT_FAQS} />
           </div>
         </section>
 
-        {/* ===== 6. SKILLS & TECH STACK ===== */}
-        <section className="px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-[1440px]">
-            <div className="max-w-2xl">
-              <Eyebrow>What I Work With</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                The tools behind the results
-              </h2>
-            </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-3">
-              {STACK_GROUPS.map((g) => (
-                <div key={g.title} className="rounded-2xl border border-border bg-card p-6">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#1a6b3d]">
-                    {g.title}
-                  </h3>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {g.items.map((it) => (
-                      <span
-                        key={it}
-                        className="rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
-                      >
-                        {it}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 text-sm text-muted-foreground">
-              I recommend the best fit for your project, not just the tools I happen to like most.
-            </p>
-          </div>
-        </section>
-
-        {/* ===== 7. THE WAY I WORK ===== */}
-        <ProcessTimeline
-          eyebrow="My Process"
-          title="A 5-Step Process That Removes the"
-          titleAccent="Guesswork From Your Build"
-          intro="Every project I take on follows the same disciplined process. You always know what stage we are in, what is being done, and why. No black box, no guessing."
-          steps={PROCESS}
-          footnote="You will never wonder where your project stands or what it will cost."
-          cta={{ label: "Start with a free consultation", href: "/contact" }}
-          bg="bg-[var(--panel)]"
-        />
-
-        {/* ===== 8. NUMBERS ===== */}
-        <section className="px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-[1440px]">
-            <div className="mx-auto max-w-2xl text-center">
-              <Eyebrow>Proof, Not Promises</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">A few numbers</h2>
-            </div>
-            <div className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
-              {NUMBERS.map(([n, l]) => (
-                <div
-                  key={l}
-                  className="rounded-2xl border border-border bg-card p-6 text-center"
-                >
-                  <div className="text-4xl font-extrabold text-[#1a6b3d]">{n}</div>
-                  <div className="mt-2 text-sm text-muted-foreground">{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== 9. WHO I WORK WITH ===== */}
-        <section className="bg-[var(--panel-2)] px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Clients</Eyebrow>
-            <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Trusted by businesses worldwide
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-              I work fully remote with clients across the US, UK, UAE, Canada, and Pakistan. From
-              local contractors and service businesses to online stores and agencies, the common
-              thread is simple: they want a site that works and a developer they can actually reach.
-              No timezone has ever been a problem, and no project is too far away.
-            </p>
-          </div>
-        </section>
-
-        {/* ===== 10. WHAT I VALUE ===== */}
-        <section className="bg-[var(--panel)] px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-[1440px]">
-            <div className="max-w-2xl">
-              <Eyebrow>How I Operate</Eyebrow>
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                The things I will not cut corners on
-              </h2>
-            </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {VALUES.map((v) => {
-                const Icon = v.icon;
-                return (
-                  <div key={v.title} className="rounded-2xl border border-border bg-card p-6">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl border border-[#1a6b3d]/25 bg-[#1a6b3d]/10 text-[#1a6b3d]">
-                      <Icon className="h-6 w-6" strokeWidth={1.75} />
-                    </span>
-                    <h3 className="mt-5 text-lg font-bold">{v.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.desc}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== 11. CTA ===== */}
-        <section className="px-6 pb-24 pt-20 lg:px-10">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-[#1a6b3d]/30 bg-gradient-to-b from-[var(--panel-2)] to-[var(--panel)] p-10 text-center sm:p-14">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Let&apos;s build something that works
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Whether you need a fresh website, an online store, or a site that finally ranks, I would
-              love to hear what you are working on. Tell me your goal and I will get back within 24
-              hours with a clear plan and a fixed quote.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-8 py-4 text-sm font-bold text-white transition-transform hover:scale-105"
-              >
-                Start your project
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-8 py-4 text-sm font-bold text-foreground transition-colors hover:bg-foreground/10"
-              >
-                Get in touch
-              </Link>
-            </div>
-          </div>
-        </section>
+        <ContactCta />
       </main>
-      <HireFooter />
+      <Footer />
     </>
   );
 }

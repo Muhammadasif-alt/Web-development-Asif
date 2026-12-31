@@ -37,8 +37,8 @@ export type ServiceDetail = {
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#1a6b3d]">
-      <span className="h-2 w-2 rounded-full bg-[#1a6b3d]" />
+    <p className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-[#008187]">
+      <span className="h-2 w-2 rounded-full bg-[#008187]" />
       {children}
     </p>
   );
@@ -95,7 +95,7 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
               <ul className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2">
                 {data.benefits.map((b) => (
                   <li key={b.title} className="flex items-start gap-3 text-sm font-medium text-foreground">
-                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#1a6b3d]/12 text-[#1a6b3d]">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#008187]/12 text-[#008187]">
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
                     </span>
                     {b.title}
@@ -104,7 +104,7 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-[#1a6b3d]/35 bg-card p-2">
+            <div className="rounded-3xl border border-[#008187]/35 bg-card p-2">
               <Image
                 src="/desk-code.png"
                 alt=""
@@ -154,7 +154,7 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
                   key={f.q}
                   className="group overflow-hidden rounded-xl border border-border [&_summary::-webkit-details-marker]:hidden"
                 >
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 bg-card px-5 py-4 text-sm font-semibold text-foreground transition-colors group-open:bg-[#1a6b3d] group-open:text-white sm:text-base">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 bg-card px-5 py-4 text-sm font-semibold text-foreground transition-colors group-open:bg-[#008187] group-open:text-white sm:text-base">
                     {f.q}
                     <span className="text-lg transition-transform group-open:rotate-45">+</span>
                   </summary>
@@ -167,13 +167,13 @@ export function ServiceDetailPage({ data }: { data: ServiceDetail }) {
 
         {/* ===== CTA ===== */}
         <section className="px-6 py-20 lg:px-10 lg:py-24">
-          <div className="mx-auto max-w-4xl rounded-3xl border border-[#1a6b3d]/30 bg-gradient-to-b from-[var(--panel-2)] to-[var(--panel)] p-10 text-center sm:p-14">
+          <div className="mx-auto max-w-4xl rounded-3xl border border-[#008187]/30 bg-gradient-to-b from-[var(--panel-2)] to-[var(--panel)] p-10 text-center sm:p-14">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{data.cta.heading}</h2>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">{data.cta.body}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-8 py-4 text-sm font-bold text-white transition-transform hover:scale-105"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#008187] to-[#008187] px-8 py-4 text-sm font-bold text-white transition-transform hover:scale-105"
               >
                 Start your project
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

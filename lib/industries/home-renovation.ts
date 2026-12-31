@@ -61,11 +61,11 @@ export const homeRenovation: Industry = {
   showcase: {
     brand: "True Space Remodeling",
     theme: {
-      accent: "#1a6b3d",
-      accentText: "#1a6b3d",
+      accent: "#008187",
+      accentText: "#008187",
       bg: "#ffffff",
       ink: "#111111",
-      dark: "#0b1f15",
+      dark: "#004e54",
     },
     hero: {
       badge: "Dallas Home Remodeling",
@@ -85,7 +85,7 @@ export const homeRenovation: Industry = {
     formServices: [
       "Web Development",
       "Web App Development",
-      "Mobile App Development",
+      "AI Automation",
       "E-commerce & Automation",
       "Marketing & SEO",
       "Support & Maintenance",

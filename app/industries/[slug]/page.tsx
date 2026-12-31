@@ -6,6 +6,7 @@ import { RoofingPage } from "@/components/portfolio/roofing-page";
 import { ShowcasePage } from "@/components/portfolio/showcase-page";
 import { IndustryPage } from "@/components/portfolio/industry-page";
 import { INDUSTRIES, getIndustry } from "@/lib/industries-data";
+import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
   return INDUSTRIES.map((i) => ({ slug: i.slug }));
@@ -25,6 +26,14 @@ export async function generateMetadata({
     description: data.meta.description,
     alternates: { canonical: `/industries/${data.slug}` },
     openGraph: {
+      title: data.meta.title,
+      description: data.meta.description,
+      url: `${SITE.url}/industries/${data.slug}`,
+      type: "website",
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: data.meta.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
       title: data.meta.title,
       description: data.meta.description,
       images: ["/og.jpg"],

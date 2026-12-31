@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Sun, Moon } from "lucide-react";
+
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
 /** `onLight` keeps the button dark-on-white for the always-white navbar. */
 export function ThemeToggle({ onLight = false }: { onLight?: boolean }) {
-  const [dark, setDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
+  const dark = useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.classList.contains("dark"),
+    () => false
+  );
 
   const toggle = () => {
     const next = !dark;
-    setDark(next);
     document.documentElement.classList.toggle("dark", next);
     try {
       localStorage.setItem("theme", next ? "dark" : "light");
@@ -35,8 +38,7 @@ export function ThemeToggle({ onLight = false }: { onLight?: boolean }) {
           : "bg-neutral-900/8 text-neutral-800 backdrop-blur-sm hover:bg-neutral-900/15 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
       }`}
     >
-      {/* render a stable icon until mounted to avoid hydration mismatch */}
-      {mounted && !dark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+      {!dark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
     </button>
   );
 }

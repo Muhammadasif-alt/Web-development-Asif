@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock, Calendar } from "lucide-react";
-import { HireNav } from "@/components/portfolio/hire-nav";
-import { HireFooter } from "@/components/portfolio/hire-footer";
+import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+
+import { POSTS, getPostBySlug, getRelatedPosts, type Block } from "@/lib/blog-data";
+import { BLOG_FAQS } from "@/lib/blog-faqs";
+import { SITE } from "@/lib/site";
+import { blogPostingSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/json-ld";
-import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
-import {
-  POSTS,
-  getPostBySlug,
-  getRelatedPosts,
-  type Block,
-} from "@/lib/blog-data";
+import { Navbar } from "@/components/site/navbar";
+import { Footer } from "@/components/site/footer";
+import { ContactCta } from "@/components/site/contact-cta";
+import { Faq } from "@/components/site/faq";
+import { Button } from "@/components/ui/button";
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -34,8 +35,16 @@ export async function generateMetadata({
       type: "article",
       title: post.title,
       description: post.excerpt,
+      url: `${SITE.url}/blog/${post.slug}`,
       publishedTime: post.dateISO,
-      images: [{ url: post.cover }],
+      authors: [SITE.personName],
+      images: [{ url: post.cover, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: [post.cover],
     },
   };
 }
@@ -44,18 +53,16 @@ function ContentBlock({ block }: { block: Block }) {
   switch (block.type) {
     case "h2":
       return (
-        <h2 className="mt-12 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-          {block.text}
-        </h2>
+        <h2 className="mt-12 text-3xl font-extrabold tracking-tight text-teal">{block.text}</h2>
       );
     case "p":
-      return <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{block.text}</p>;
+      return <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{block.text}</p>;
     case "ul":
       return (
         <ul className="mt-5 space-y-3">
           {block.items.map((it) => (
-            <li key={it} className="flex items-start gap-3 text-base leading-relaxed text-muted-foreground">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1a6b3d]" />
+            <li key={it} className="flex items-start gap-3 text-lg leading-relaxed text-muted-foreground">
+              <span className="mt-3 size-1.5 shrink-0 rounded-full bg-mint" />
               {it}
             </li>
           ))}
@@ -63,7 +70,7 @@ function ContentBlock({ block }: { block: Block }) {
       );
     case "quote":
       return (
-        <blockquote className="mt-8 rounded-2xl border-l-4 border-[#1a6b3d] bg-[#1a6b3d]/5 px-6 py-5 text-lg font-medium italic leading-relaxed text-foreground dark:text-white/90">
+        <blockquote className="mt-10 border-l-4 border-mint bg-mist px-6 py-5 text-xl font-semibold leading-relaxed text-teal">
           {block.text}
         </blockquote>
       );
@@ -80,8 +87,9 @@ export default async function BlogPostPage({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
-
-  const related = getRelatedPosts(slug, 3);
+  const related = getRelatedPosts(slug, 2);
+  // Every article shows FAQs; schema uses exactly these questions.
+  const faqs = post.faqs ?? BLOG_FAQS[post.slug] ?? [];
 
   return (
     <>
@@ -93,136 +101,135 @@ export default async function BlogPostPage({
             { name: "Blog", path: "/blog" },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
+          ...(faqs.length > 0 ? [faqSchema(faqs)] : []),
         ]}
       />
-
-      {/* ===== ARTICLE HEADER (brand hero band) ===== */}
-      <header
-        className="relative overflow-hidden text-foreground"
-        style={{
-          background:
-            "radial-gradient(125% 125% at 68% 32%, #1a6b3d 0%, #12502d 46%, #164a2e 100%)",
-        }}
-      >
-        <Image
-          src="/desk-calm.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-[var(--panel-2)]/72" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/40 to-transparent" />
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 lg:px-10">
-          <HireNav />
-          <div className="mx-auto max-w-3xl py-16 text-center lg:py-24">
+      <Navbar />
+      <main>
+        {/* Article hero — cover image background, light teal overlay */}
+        <section className="relative overflow-hidden bg-teal-deep">
+          <Image
+            src={post.cover}
+            alt={post.title}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover brightness-125 saturate-[1.15]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(100deg,rgba(0,78,84,0.80)_0%,rgba(0,129,135,0.60)_55%,rgba(0,129,135,0.30)_100%)]"
+          />
+          <div className="relative mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 transition-colors hover:text-mint-light"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Back to blog
+              <ArrowLeft className="size-4" /> Back to blog
             </Link>
-            <span className="mt-6 inline-block rounded-full bg-foreground/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-foreground backdrop-blur-sm">
-              {post.category}
-            </span>
-            <h1 className="mt-5 text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+            <p className="mt-8 text-sm font-bold tracking-[0.2em] text-mint-light uppercase">{post.category}</p>
+            <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_18px_rgba(0,78,84,0.55)] lg:text-[52px]">
               {post.title}
             </h1>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-medium text-white/85">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4" />
+                <Calendar className="size-4 text-mint-light" />
                 <time dateTime={post.dateISO}>{post.date}</time>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4" />
-                {post.read}
+                <Clock className="size-4 text-mint-light" /> {post.read}
               </span>
+              <span>By Asif Rao</span>
             </div>
           </div>
-        </div>
-      </header>
+        </section>
 
-      <main className="bg-background text-foreground">
-        {/* ===== COVER ===== */}
-        <div className="mx-auto max-w-4xl px-6">
-          <div className="-mt-10 overflow-hidden rounded-3xl border border-border">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={post.cover} alt={post.title} className="aspect-[16/9] w-full object-cover" />
-          </div>
-        </div>
-
-        {/* ===== BODY ===== */}
-        <article className="mx-auto max-w-3xl px-6 py-16 lg:py-20">
-          <p className="text-lg font-medium leading-relaxed text-muted-foreground">{post.excerpt}</p>
-          <div className="mt-2">
+        <section className="bg-white">
+          <article className="mx-auto w-full max-w-3xl px-5 py-14 lg:py-20">
+            <p className="text-xl font-medium leading-relaxed text-teal">{post.excerpt}</p>
             {post.content.map((block, i) => (
               <ContentBlock key={i} block={block} />
             ))}
-          </div>
 
-          {/* inline CTA */}
-          <div className="mt-14 rounded-3xl border border-[#1a6b3d]/30 bg-gradient-to-b from-[var(--panel-2)] to-[var(--panel)] p-8 text-center sm:p-10">
-            <h3 className="text-2xl font-extrabold tracking-tight">Got a project in mind?</h3>
-            <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-              Tell me what you are building and I will reply within 24 hours with a clear plan and a
-              fixed quote.
-            </p>
-            <Link
-              href="/contact"
-              className="group mt-6 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-7 py-3.5 text-sm font-bold text-white transition-transform hover:scale-105"
-            >
-              Start your project
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </article>
-
-        {/* ===== RELATED ===== */}
-        {related.length > 0 && (
-          <section className="px-6 py-16 lg:px-10 lg:py-20">
-            <div className="mx-auto max-w-[1440px]">
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-                Keep reading
-              </h2>
-              <div className="mt-8 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-                {related.map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={`/blog/${p.slug}`}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1a6b3d]/60"
+            {post.service ? (
+              <div className="mt-14 bg-mist p-8">
+                <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">Related service</p>
+                <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-teal">
+                  Want this done for your business?
+                </h2>
+                <p className="mt-2 leading-relaxed text-muted-foreground">
+                  See how my {post.service.label} service works, what is included, and how to get a
+                  fixed quote within 24 hours.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button asChild size="lg" className="h-12 bg-teal px-6 font-bold text-white hover:bg-teal-deep">
+                    <Link href={post.service.href}>
+                      {post.service.label} <ArrowRight />
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="h-12 border-teal/25 bg-white px-6 font-semibold text-teal hover:bg-white"
                   >
-                    <div className="aspect-[16/10] overflow-hidden bg-card">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                    <Link href="/contact">Contact me</Link>
+                  </Button>
+                </div>
+              </div>
+            ) : null}
+          </article>
+        </section>
+
+        {faqs.length > 0 ? (
+          <section className="bg-mist">
+            <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:px-10 lg:py-24">
+              <div>
+                <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">FAQ</p>
+                <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal">
+                  Common questions
+                </h2>
+              </div>
+              <Faq items={faqs} />
+            </div>
+          </section>
+        ) : null}
+
+        {related.length > 0 && (
+          <section className="bg-white">
+            <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-20">
+              <h2 className="text-3xl font-extrabold tracking-tight text-teal">Keep reading</h2>
+              <div className="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-2">
+                {related.map((p) => (
+                  <article key={p.slug} className="group">
+                    <Link href={`/blog/${p.slug}`} className="block overflow-hidden rounded-2xl">
+                      <Image
                         src={p.cover}
                         alt={p.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        width={1200}
+                        height={750}
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                       />
+                    </Link>
+                    <div className="mt-4 flex items-center gap-4 text-sm font-semibold">
+                      <span className="tracking-wide text-mint uppercase">{p.category}</span>
+                      <span className="text-muted-foreground">{p.read}</span>
                     </div>
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center gap-2.5 font-mono text-xs text-muted-foreground">
-                        <span className="font-semibold text-[#1a6b3d]">{p.category}</span>
-                        <span>•</span>
-                        <span>{p.read}</span>
-                      </div>
-                      <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">{p.title}</h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1a6b3d]">
-                        Read article
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </Link>
+                    <h3 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-teal">
+                      <Link href={`/blog/${p.slug}`} className="transition-colors hover:text-mint-light">
+                        {p.title}
+                      </Link>
+                    </h3>
+                  </article>
                 ))}
               </div>
             </div>
           </section>
         )}
+        <ContactCta />
       </main>
-      <HireFooter />
+      <Footer />
     </>
   );
 }

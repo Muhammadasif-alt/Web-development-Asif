@@ -8,7 +8,7 @@ export const ROOFING = {
   phone: "(602) 555-0142",
   address: "Phoenix, AZ",
   /* The forms on these demo pages enquire about the portfolio's own services. */
-  formServices: ["Web Development", "Web App Development", "Mobile App Development", "E-commerce & Automation", "Marketing & SEO", "Support & Maintenance"],
+  formServices: ["Web Development", "Web App Development", "AI Automation", "E-commerce & Automation", "SEO", "Support & Maintenance"],
   hero: {
     script: "Pro Roofing",
     title: "Reliable Roofing & Repairs Across Arizona",

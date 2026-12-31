@@ -7,12 +7,10 @@ import { Select } from "@/components/portfolio/select";
 
 const SERVICE_OPTIONS = [
   "Web Development",
-  "App Development",
-  "UI/UX Design",
   "SEO",
-  "Social Media & Ads",
-  "Maintenance & Support",
+  "AI Automation & Agents",
   "Website Rescue / Go-Live Help",
+  "Maintenance & Support",
   "Other / Not sure",
 ];
 
@@ -28,7 +26,7 @@ const BUDGETS = [
 
 /* Same soft filled fields as the hero quote form, with a green focus ring. */
 const baseField =
-  "w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-sm text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-neutral-400 focus-visible:border-[#1a6b3d] focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-[#1a6b3d]/15 dark:border-white/10 dark:bg-white/[0.04] dark:placeholder:text-white/35 dark:focus-visible:bg-white/[0.07]";
+  "w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-sm text-foreground outline-none transition-[border-color,box-shadow,background-color] placeholder:text-neutral-400 focus-visible:border-[#008187] focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-[#008187]/15 dark:border-white/10 dark:bg-white/[0.04] dark:placeholder:text-white/35 dark:focus-visible:bg-white/[0.07]";
 const fieldClass = `flex h-11 ${baseField}`;
 
 const labelClass = "mb-1.5 block text-xs font-semibold text-neutral-700 dark:text-white/70";
@@ -140,7 +138,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1a6b3d] to-[#1a6b3d] px-8 py-3.5 text-sm font-bold text-white sm:w-auto"
+        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#008187] to-[#008187] px-8 py-3.5 text-sm font-bold text-white sm:w-auto"
       >
         Send message
         <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 type Product = { title: string; img: string; price: string; was: string; save: string };
 
 const arrow =
-  "flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-[#1a6b3d] hover:text-white";
+  "flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-[#008187] hover:text-white";
 
 /** Product slider: three cards in view on desktop, scrolled with two round arrow buttons. */
 export function ProductCarousel({ heading, badge, items }: { heading: string; badge: string; items: Product[] }) {
@@ -44,7 +44,7 @@ export function ProductCarousel({ heading, badge, items }: { heading: string; ba
             key={p.title}
             className="w-[80%] shrink-0 snap-start overflow-hidden rounded-xl border border-border bg-card sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]"
           >
-            <p className="bg-[#1a6b3d] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white">{badge}</p>
+            <p className="bg-[#008187] px-4 py-2 text-xs font-bold uppercase tracking-wide text-white">{badge}</p>
             <div className="relative aspect-[4/3] bg-muted">
               <Image src={p.img} alt={p.title} fill sizes="(min-width:1024px) 33vw, 80vw" className="object-cover" />
             </div>
@@ -55,7 +55,7 @@ export function ProductCarousel({ heading, badge, items }: { heading: string; ba
                   <span className="text-xl font-bold text-red-500">{p.price}</span>
                   <span className="text-sm text-muted-foreground line-through">{p.was}</span>
                 </p>
-                <span className="mt-3 inline-block rounded-full bg-[#1a6b3d] px-4 py-1.5 text-xs font-bold text-white">Save {p.save}</span>
+                <span className="mt-3 inline-block rounded-full bg-[#008187] px-4 py-1.5 text-xs font-bold text-white">Save {p.save}</span>
               </div>
             </div>
           </article>

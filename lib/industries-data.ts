@@ -321,7 +321,7 @@ export const INDUSTRIES: Industry[] = [
     },
     showcase: {
       brand: "Construction & Contracting",
-      theme: { accent: "#1a6b3d", accentText: "#1a6b3d", bg: "#ffffff", ink: "#111111", dark: "#0b1f15" },
+      theme: { accent: "#008187", accentText: "#008187", bg: "#ffffff", ink: "#111111", dark: "#004e54" },
       hero: {
         badge: "Construction & Contracting",
         title: "Built Right,",
@@ -332,7 +332,7 @@ export const INDUSTRIES: Industry[] = [
         secondaryCta: "See Our Work",
         formHeading: "Tell Me About Your Project",
       },
-      formServices: ["Web Development", "Web App Development", "Mobile App Development", "E-commerce & Automation", "Marketing & SEO", "Support & Maintenance"],
+      formServices: ["Web Development", "Web App Development", "AI Automation", "E-commerce & Automation", "SEO", "Support & Maintenance"],
       images: {
         hero: "/Constraction/Banner-bg.png",
         introMain: "/Constraction/04d1b4a9-0cb3-4d5f-80c7-cb7364b42a3c.png",
