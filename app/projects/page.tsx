@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PROJECTS } from "@/lib/projects-data";
 import { SITE } from "@/lib/site";
@@ -8,6 +9,7 @@ import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { ProjectsExplorer } from "@/components/site/projects-explorer";
 import { ContactCta } from "@/components/site/contact-cta";
+import { PageHero } from "@/components/site/page-hero";
 
 export const metadata: Metadata = {
   title: "Projects & Portfolio — Websites, Stores and Platforms",
@@ -45,43 +47,32 @@ export default function ProjectsPage() {
       />
       <Navbar />
       <main>
-        <section className="bg-teal-gradient-deep">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-            <p className="text-sm font-bold tracking-[0.2em] text-mint-light uppercase">The work</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white lg:text-6xl">
-              Built to perform, not just to look good
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
-              Every project here started with a goal: more leads, more sales, or
-              a platform that handles real users and payments. Filter by type —
-              from landscaping websites to legal and immigration SaaS platforms —
-              and click through to the live sites.
-            </p>
-            <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
-              {[
-                [`${PROJECTS.length}`, "Live projects listed"],
-                ["5+", "Years of experience"],
-                ["24h", "Reply time"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <dd className="text-3xl font-extrabold text-white">{value}</dd>
-                  <dt className="mt-1 text-sm text-white/60">{label}</dt>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        {/* Preview hero: dark teal gradient + grid, no image */}
+        <PageHero
+          eyebrow="All work"
+          crumb="Work"
+          title={
+            <>
+              Every project, <em>live and working</em>
+            </>
+          }
+          text="The complete portfolio — landscaping and home-services websites, full legal-tech platforms, online stores and custom web apps. Filter by type, tap any project to visit it live."
+        >
+          <Link className="btn light" href="/contact">
+            Start your project →
+          </Link>
+          <Link className="btn light" href="/services">
+            Explore services
+          </Link>
+        </PageHero>
 
-        <section className="bg-white">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-14 lg:px-10 lg:py-20">
+        <section id="work">
+          <div className="wrap">
             <ProjectsExplorer />
           </div>
         </section>
 
-        <ContactCta
-          title="Want to be the next project?"
-          text="Tell me what you are building and I will get back within 24 hours with a clear plan and a fixed quote. No obligation — just an honest next step."
-        />
+        <ContactCta />
       </main>
       <Footer />
     </>

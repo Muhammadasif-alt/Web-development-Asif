@@ -18,7 +18,14 @@ export type Service = {
   /** main = the three core offers shown big; support = smaller add-on offers */
   tier: "main" | "support";
   icon: LucideIcon;
+  /** Services-page description (preview services copy) */
   tagline: string;
+  /** Home-page card description (preview home copy) */
+  short: string;
+  /** Tag pills on the services page (preview services copy) */
+  tags: string[];
+  /** Tag pills on the home card, when they differ from the services page */
+  homeTags?: string[];
   /** Hero background + overview side image, free stock in public/services/ */
   images: { hero: string; side: string; heroAlt: string; sideAlt: string };
   intro: string[];
@@ -35,10 +42,13 @@ export const SERVICES: Service[] = [
   {
     slug: "web-development",
     tier: "main",
-    images: { hero: "/services/web-development-hero.webp", side: "/services/web-development-side.webp", heroAlt: "Developers reviewing code on a large screen", sideAlt: "Hands coding a website on a laptop" },
+    images: { hero: "/services/svc-web-hero.jpg", side: "/services/svc-web-side.jpg", heroAlt: "Developers reviewing code on a large screen", sideAlt: "Hands coding a website on a laptop" },
     name: "Web Development",
     icon: Code2,
-    tagline: "Websites, online stores and web apps — built fast, built to rank.",
+    tagline: "Fast, responsive websites, web apps and online stores shaped around your goals — from first idea to launch and beyond.",
+    short: "Fast, responsive websites, web apps and online stores shaped around your goals — from first idea to launch and beyond.",
+    tags: ["WordPress", "Shopify", "Laravel", "Next.js / MERN", "WooCommerce"],
+    homeTags: ["WordPress", "Shopify", "Laravel", "Next.js / MERN"],
     intro: [
       "For 5+ years I have built websites, online stores and custom web applications for businesses in the US, UK, Australia, the UAE and Pakistan — much of it on 50+ projects delivered for US businesses through my company and employer work. WordPress and Shopify when you need to manage content and products yourself; Laravel, Next.js and the MERN stack when the product needs real logic behind it — logins, dashboards, payments and document delivery.",
       "Every build starts with a clear scope and a fixed quote. You see progress on a live preview link, pages are tested on real devices, and SEO basics — clean structure, metadata, schema, speed — are built in from day one, never sold back to you as an extra.",
@@ -74,10 +84,13 @@ export const SERVICES: Service[] = [
   {
     slug: "seo",
     tier: "main",
-    images: { hero: "/services/seo-hero.webp", side: "/services/seo-side.webp", heroAlt: "Laptop showing website analytics charts and graphs", sideAlt: "Analytics graph on a laptop screen" },
-    name: "SEO",
+    images: { hero: "/services/svc-seo-hero.jpg", side: "/services/svc-seo-side.jpg", heroAlt: "Laptop showing website analytics charts and graphs", sideAlt: "Analytics graph on a laptop screen" },
+    name: "SEO & Growth",
     icon: Search,
-    tagline: "Technical and on-page SEO that turns searches into enquiries.",
+    tagline: "Search optimisation grounded in your audience — technical fixes, local SEO, content that answers real questions, and honest reporting on what moved.",
+    short: "Technical fixes, local SEO and content that answers real customer questions — with honest reporting on what moved.",
+    tags: ["Technical SEO", "Local SEO", "AI Search / GEO", "Content"],
+    homeTags: ["Technical SEO", "Local SEO", "AI Search / GEO"],
     intro: [
       "A beautiful site is useless if nobody finds it. I do SEO the way I build sites — from the technical foundation up: crawlability, indexation, site structure, metadata, schema and speed first, then content mapped to what your customers actually search for.",
       "No fake guarantees and no vanity numbers. You get an honest audit, a prioritised fix list, service and location pages built properly, and reporting that shows what moved and why. It is the same system I run on the platforms in my portfolio, where hundreds of pages compete in some of the hardest niches on Google.",
@@ -105,17 +118,20 @@ export const SERVICES: Service[] = [
       { q: "What do you need from me?", a: "Access to Google Search Console if you have it, and a short call about your services and the areas you cover. I handle the research and the work from there." },
     ],
     meta: {
-      title: "SEO Services — Technical, On-Page & Local SEO",
+      title: "SEO & Growth Services — Technical, On-Page & Local SEO",
       description: "Technical SEO audits, on-page optimisation, service and location pages, schema and Core Web Vitals — honest SEO with clear reporting and no fake guarantees.",
     },
   },
   {
     slug: "ai-automation",
     tier: "main",
-    images: { hero: "/services/ai-automation-hero.webp", side: "/services/ai-automation-side.webp", heroAlt: "Robotic hand touching a glowing digital network", sideAlt: "Robotic hand against a blue background" },
+    images: { hero: "/services/svc-ai-hero.jpg", side: "/services/svc-ai-side.jpg", heroAlt: "Robotic hand touching a glowing digital network", sideAlt: "Robotic hand against a blue background" },
     name: "AI Automation & Agents",
     icon: Bot,
-    tagline: "AI workflows and agents that follow up, qualify and save hours.",
+    tagline: "AI agents and automations that answer enquiries, follow up leads and remove repetitive work — connected to the tools you already use.",
+    short: "AI agents that answer enquiries, follow up leads and remove repetitive work — connected to the tools you already use.",
+    tags: ["AI Chat Agents", "Lead Follow-up", "Workflow Automation"],
+    homeTags: ["AI Chat Agents", "Lead Follow-up", "Automation"],
     intro: [
       "Most businesses lose leads in the gap between an enquiry arriving and somebody replying. I build AI automation that closes that gap: instant first replies, lead qualification, follow-up sequences, and agents that handle the repetitive questions your team answers all day.",
       "This is practical automation wired into the tools you already use — your website forms, WhatsApp, email and CRM — with a human always able to step in. Scoped like any other project: what it must do, what it must never do, and a fixed quote before work starts.",
@@ -150,10 +166,12 @@ export const SERVICES: Service[] = [
   {
     slug: "website-rescue",
     tier: "support",
-    images: { hero: "/services/website-rescue-hero.webp", side: "/services/website-rescue-side.webp", heroAlt: "Blue-lit server room with network racks", sideAlt: "Blue network cables plugged into a switch" },
+    images: { hero: "/services/svc-rescue-hero.jpg", side: "/services/svc-rescue-side.jpg", heroAlt: "Blue-lit server room with network racks", sideAlt: "Blue network cables plugged into a switch" },
     name: "Website Rescue",
     icon: LifeBuoy,
-    tagline: "Site down, broken, or stuck before launch? I get it back.",
+    tagline: "Site down, broken, or stuck before launch? Domain expired, a WordPress 503 after a plugin update, or a site you built yourself that won't go live — I restore, fix and deploy it.",
+    short: "Site down, broken, or stuck before launch? I diagnose it, quote a fixed price, then restore, fix and deploy it properly.",
+    tags: ["Restore", "Fix", "Deploy", "Migrate"],
     intro: [
       "Domain or hosting expired, a WordPress 503 after a plugin update, a white screen, or a site you built yourself — even with AI tools — that you cannot get live. These are the calls I get every month, and most of them do not need a rebuild. They need someone who knows where to look.",
       "Send me the domain and what happened. I will tell you honestly what is wrong, what it takes to fix, and a fixed quote within 24 hours — before you commit to anything.",
@@ -188,10 +206,12 @@ export const SERVICES: Service[] = [
   {
     slug: "maintenance-support",
     tier: "support",
-    images: { hero: "/services/maintenance-support-hero.webp", side: "/services/maintenance-support-side.webp", heroAlt: "Support team with headsets helping customers", sideAlt: "Headset resting on a computer monitor" },
+    images: { hero: "/services/svc-maint-hero.jpg", side: "/services/svc-maint-side.jpg", heroAlt: "Support team with headsets helping customers", sideAlt: "Headset resting on a computer monitor" },
     name: "Maintenance & Support",
     icon: Wrench,
-    tagline: "Updates, backups, security and fixes — handled every month.",
+    tagline: "Hosting, security updates, backups, uptime monitoring and ongoing fixes — so your website keeps working instead of quietly breaking.",
+    short: "Updates, backups, security checks and small changes handled every month — so your site keeps working instead of quietly breaking.",
+    tags: ["Updates", "Backups", "Security", "Monitoring"],
     intro: [
       "Launching is only the start. Plugins go out of date, security holes appear, speed quietly slips and small problems turn into downtime. My maintenance plans keep your site fast, secure and online while you focus on running the business.",
       "You deal with me directly — the developer who knows your site — with replies within 24 hours and a monthly report in plain language. Flexible plans, documented handover, and you are never locked in.",

@@ -1,48 +1,46 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
-/** Inner-page hero: real background image, light teal overlay, clear headline. */
+/**
+ * Inner-page hero — preview .page-hero: dark teal gradient (or a background
+ * image with the preview shade), breadcrumb, eyebrow, big Archivo h1
+ * (wrap the accent words in <em> for the light-teal colour) and lead text.
+ *
+ * Props are backward compatible with the previous version: `image`/`imageAlt`
+ * are now optional (no image = gradient + grid pattern), and `crumb` adds the
+ * "HOME / X" breadcrumb above the eyebrow.
+ */
 export function PageHero({
   eyebrow,
   title,
   text,
   image,
   imageAlt,
+  crumb,
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   text: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  /** Breadcrumb label after "Home /", e.g. "Blog". Defaults to the eyebrow. */
+  crumb?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-teal-deep">
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover brightness-125 saturate-[1.15]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(100deg,rgba(0,78,84,0.74)_0%,rgba(0,129,135,0.52)_48%,rgba(0,129,135,0.18)_100%)]"
-      />
-      <div className="relative mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-        <p className="flex items-center gap-3 text-sm font-bold tracking-[0.2em] text-mint-light uppercase">
-          <span aria-hidden="true" className="h-px w-10 bg-mint-light" />
-          {eyebrow}
+    <section
+      className={`page-hero${image ? " has-img" : ""}`}
+      style={image ? { backgroundImage: `url(${image})` } : undefined}
+      aria-label={imageAlt}
+    >
+      <div className="wrap">
+        <p className="crumb">
+          <a href="/">Home</a> / {crumb ?? eyebrow}
         </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-white [text-shadow:0_2px_18px_rgba(0,78,84,0.55)] lg:text-6xl">
-          {title}
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 [text-shadow:0_1px_12px_rgba(0,78,84,0.6)] lg:text-xl">
-          {text}
-        </p>
-        {children ? <div className="mt-8 flex flex-wrap gap-3">{children}</div> : null}
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p className="lead">{text}</p>
+        {children ? <div className="hero-ctas">{children}</div> : null}
       </div>
     </section>
   );

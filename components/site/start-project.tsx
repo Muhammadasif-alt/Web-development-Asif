@@ -1,33 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Mail,
-  MessageCircle,
-  Send,
-} from "lucide-react";
 
 import { SITE } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 
 /**
- * Start a project — multi-step popup opened by every "Start a project" /
- * "Get a quote" button on the site. Buttons dispatch a window event; the
- * dialog itself is mounted once in the root layout.
+ * Start a project — multi-step popup (preview .sp-* style) opened by every
+ * "Start a project" / "Get a quote" button on the site. Buttons dispatch a
+ * window event; the dialog itself is mounted once in the root layout.
  *
  * Submit is honest: it prepares the full request as a WhatsApp / email
  * message to Asif and the success step asks the client to send it with one
@@ -40,7 +22,12 @@ export function openStartProject(service?: string) {
   window.dispatchEvent(new CustomEvent(EVENT, { detail: { service } }));
 }
 
-/** Button that opens the Start a project popup instead of linking away. */
+/**
+ * Button that opens the Start a project popup instead of linking away.
+ * With no className (or a preview .btn class) it renders a plain preview
+ * button; with Tailwind classes it keeps the shadcn Button so existing
+ * pages keep their exact look.
+ */
 export function StartProjectButton({
   service,
   className,
@@ -54,6 +41,17 @@ export function StartProjectButton({
   variant?: React.ComponentProps<typeof Button>["variant"];
   children: React.ReactNode;
 }) {
+  if (!className || /(^|\s)btn(\s|$)/.test(className)) {
+    return (
+      <button
+        type="button"
+        className={className ?? "btn solid"}
+        onClick={() => openStartProject(service)}
+      >
+        {children}
+      </button>
+    );
+  }
   return (
     <Button
       type="button"
@@ -126,6 +124,13 @@ const BUDGET_OPTIONS = [
 ] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const STEP_LABELS = ["Information", "Service", "Price"] as const;
+const TITLES = [
+  "Your information",
+  "Service & your project",
+  "Plan & budget",
+  "Almost done",
+] as const;
 
 export function StartProjectDialog() {
   const [open, setOpen] = useState(false);
@@ -151,12 +156,27 @@ export function StartProjectDialog() {
     return () => window.removeEventListener(EVENT, onOpen);
   }, []);
 
-  const set = (key: keyof Form) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
-  ) => {
-    setForm((f) => ({ ...f, [key]: e.target.value }));
-    setErrors((err) => ({ ...err, [key]: undefined }));
-  };
+  useEffect(() => {
+    document.body.classList.toggle("sp-open", open);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.classList.remove("sp-open");
+    };
+  }, [open]);
+
+  const set =
+    (key: keyof Form) =>
+    (
+      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+    ) => {
+      setForm((f) => ({ ...f, [key]: e.target.value }));
+      setErrors((err) => ({ ...err, [key]: undefined }));
+    };
 
   const toggleService = (name: string) => {
     setForm((f) => ({
@@ -179,7 +199,8 @@ export function StartProjectDialog() {
     const err: Partial<Record<keyof Form, string>> = {};
     if (s === 1) {
       if (!form.name.trim()) err.name = "Please enter your name.";
-      if (!EMAIL_RE.test(form.email.trim())) err.email = "Please enter a valid email address.";
+      if (!EMAIL_RE.test(form.email.trim()))
+        err.email = "Please enter a valid email address.";
       if (form.phone.replace(/\D/g, "").length < 7)
         err.phone = "Please enter your phone / WhatsApp number.";
     }
@@ -187,7 +208,8 @@ export function StartProjectDialog() {
       if (form.services.length === 0)
         err.services = "Please tick at least one service.";
       if (form.problem.trim().length < 10)
-        err.problem = "Tell me a little about your project or problem (at least a sentence).";
+        err.problem =
+          "Tell me a little about your project or problem (at least a sentence).";
     }
     setErrors(err);
     return Object.keys(err).length === 0;
@@ -227,233 +249,340 @@ export function StartProjectDialog() {
     label: string,
     key: keyof Form,
     input: React.ReactNode,
-    optional = false,
+    opts: { optional?: boolean; full?: boolean } = {},
   ) => (
-    <label className="block">
-      <span className="mb-1.5 block text-sm font-bold text-teal-deep">
+    <div
+      className={`sp-field${opts.full ? " full" : ""}${errors[key] ? " invalid" : ""}`}
+    >
+      <label htmlFor={`sp-${key}`}>
         {label}
-        {optional && <span className="font-medium text-muted-foreground"> (optional)</span>}
-      </span>
+        {opts.optional && <span className="opt"> (optional)</span>}
+      </label>
       {input}
-      {errors[key] && <span className="mt-1 block text-sm font-medium text-red-600">{errors[key]}</span>}
-    </label>
+      {errors[key] && <p className="sp-err">{errors[key]}</p>}
+    </div>
   );
 
-  const inputCls = "h-11 bg-white text-base";
-  const titles = ["Your information", "Service & your project", "Plan & budget", "Almost done"];
-
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="[&_[data-slot=dialog-close]]:text-white [&_[data-slot=dialog-close]]:opacity-90 max-h-[100dvh] w-full max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl p-0 sm:max-w-xl">
-        {/* Header band */}
-        <div className="bg-teal-gradient-deep px-6 pt-6 pb-5 text-white sm:px-8">
-          <DialogHeader className="text-left">
-            <p className="text-xs font-bold tracking-[0.2em] text-mint-light uppercase">
-              Start a project
-            </p>
-            <DialogTitle className="text-2xl font-extrabold tracking-tight text-white">
-              {titles[step - 1]}
-            </DialogTitle>
-            <DialogDescription className="text-white/75">
-              {step < 4
-                ? "Three quick steps. I reply within 24 hours with a clear plan and a fixed quote."
-                : "Your request is ready — send it with one tap below."}
-            </DialogDescription>
-          </DialogHeader>
-          {step < 4 && (
-            <div className="mt-4" aria-label={`Step ${step} of 3`}>
-              <div className="flex items-center justify-between text-xs font-bold text-white/80">
-                <span>Step {step} of 3</span>
-                <span>{["Information", "Service", "Price"][step - 1]}</span>
-              </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/25">
-                <div
-                  className="h-full rounded-full bg-mint-light transition-all duration-300"
-                  style={{ width: `${(step / 3) * 100}%` }}
-                />
-              </div>
-            </div>
-          )}
+    <div
+      className="sp-overlay"
+      hidden={!open}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) setOpen(false);
+      }}
+    >
+      <div
+        className="sp-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Start a project"
+      >
+        <button
+          type="button"
+          className="sp-close"
+          aria-label="Close"
+          onClick={() => setOpen(false)}
+        >
+          ✕
+        </button>
+
+        <div className="sp-head">
+          <p className="eyebrow">Start a project</p>
+          <h2>{TITLES[step - 1]}</h2>
+          <p className="sp-sub">
+            {step < 4
+              ? "Three quick steps. I reply within 24 hours with a clear plan and a fixed quote."
+              : "Your request is ready — send it with one tap below."}
+          </p>
         </div>
 
-        <div className="px-6 pb-6 sm:px-8 sm:pb-8">
+        {step < 4 && (
+          <div className="sp-progress" aria-label={`Step ${step} of 3`}>
+            <div className="sp-count">
+              <span>
+                Step <b>{step}</b> of 3
+              </span>
+              <span>{STEP_LABELS[step - 1]}</span>
+            </div>
+            <div className="sp-segs" aria-hidden="true">
+              {[1, 2, 3].map((i) => (
+                <i key={i} className={i <= step ? "on" : undefined} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <form className="sp-form" onSubmit={(e) => e.preventDefault()}>
           {step === 1 && (
-            <div className="grid gap-4">
-              {field("Your name *", "name",
-                <Input className={inputCls} value={form.name} onChange={set("name")} placeholder="e.g. John Smith" autoComplete="name" />)}
-              {field("Email *", "email",
-                <Input className={inputCls} type="email" value={form.email} onChange={set("email")} placeholder="you@business.com" autoComplete="email" />)}
-              {field("Phone / WhatsApp number *", "phone",
-                <Input className={inputCls} type="tel" value={form.phone} onChange={set("phone")} placeholder="+1 555 000 1234" autoComplete="tel" />)}
-              {field("Business name", "business",
-                <Input className={inputCls} value={form.business} onChange={set("business")} placeholder="e.g. Smith Landscaping" autoComplete="organization" />, true)}
-              {field("Website link", "website",
-                <Input className={inputCls} type="url" value={form.website} onChange={set("website")} placeholder="https://yourwebsite.com" autoComplete="url" />, true)}
+            <div className="sp-step on">
+              <div className="sp-grid">
+                {field(
+                  "Your name *",
+                  "name",
+                  <input
+                    id="sp-name"
+                    value={form.name}
+                    onChange={set("name")}
+                    placeholder="e.g. John Smith"
+                    autoComplete="name"
+                  />,
+                )}
+                {field(
+                  "Email *",
+                  "email",
+                  <input
+                    id="sp-email"
+                    type="email"
+                    value={form.email}
+                    onChange={set("email")}
+                    placeholder="you@business.com"
+                    autoComplete="email"
+                  />,
+                )}
+                {field(
+                  "Phone / WhatsApp number *",
+                  "phone",
+                  <input
+                    id="sp-phone"
+                    type="tel"
+                    value={form.phone}
+                    onChange={set("phone")}
+                    placeholder="+1 555 000 1234"
+                    autoComplete="tel"
+                  />,
+                )}
+                {field(
+                  "Business name",
+                  "business",
+                  <input
+                    id="sp-business"
+                    value={form.business}
+                    onChange={set("business")}
+                    placeholder="e.g. Smith Landscaping"
+                    autoComplete="organization"
+                  />,
+                  { optional: true },
+                )}
+                {field(
+                  "Website link",
+                  "website",
+                  <input
+                    id="sp-website"
+                    type="url"
+                    value={form.website}
+                    onChange={set("website")}
+                    placeholder="https://yourwebsite.com"
+                    autoComplete="url"
+                  />,
+                  { optional: true, full: true },
+                )}
+              </div>
             </div>
           )}
 
           {step === 2 && (
-            <div className="grid gap-4">
-              <div>
-                <p className="mb-1.5 text-sm font-bold text-teal-deep">
-                  Which services do you need? *
-                  <span className="font-medium text-muted-foreground"> (tick as many as apply)</span>
-                </p>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  {SERVICES.map((svc) => {
-                    const checked = form.services.includes(svc.name);
-                    return (
-                      <label
-                        key={svc.slug}
-                        className={cn(
-                          "flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3.5 transition-colors",
-                          checked
-                            ? "border-teal bg-mint-soft"
-                            : "border-border bg-white hover:border-mint-light",
-                        )}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() => toggleService(svc.name)}
-                          className="mt-1 size-5 shrink-0 accent-[#008187]"
-                        />
-                        <span>
-                          <span className="block font-extrabold tracking-tight text-teal-deep">{svc.name}</span>
-                          <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{svc.tagline}</span>
-                        </span>
-                      </label>
-                    );
-                  })}
-                </div>
-                {errors.services && (
-                  <span className="mt-1 block text-sm font-medium text-red-600">{errors.services}</span>
-                )}
+            <div className="sp-step on">
+              <p className="sp-group-label">Which services do you need? *</p>
+              <p className="sp-check-note">Tick as many as apply.</p>
+              <div className="sp-choices">
+                {SERVICES.map((svc) => (
+                  <label key={svc.slug} className="sp-choice">
+                    <input
+                      type="checkbox"
+                      checked={form.services.includes(svc.name)}
+                      onChange={() => toggleService(svc.name)}
+                    />
+                    <span className="box">
+                      <b>{svc.name}</b>
+                      <small>{svc.tagline}</small>
+                    </span>
+                  </label>
+                ))}
               </div>
-              {field("Your problem / project detail *", "problem",
-                <Textarea
-                  className="min-h-32 bg-white text-base"
+              {errors.services && (
+                <p className="sp-err" style={{ display: "block" }}>
+                  {errors.services}
+                </p>
+              )}
+              {field(
+                "Your problem / project detail *",
+                "problem",
+                <textarea
+                  id="sp-problem"
                   value={form.problem}
                   onChange={set("problem")}
                   placeholder="e.g. My landscaping website gets no quote requests. I need service pages, a quote form and Google visibility…"
-                />)}
+                />,
+                { full: true },
+              )}
             </div>
           )}
 
           {step === 3 && (
-            <div className="grid gap-4">
-              <div>
-                <p className="mb-2 text-sm font-bold text-teal-deep">Choose a plan</p>
-                <div className="grid gap-2.5 sm:grid-cols-2">
-                  {PLANS.map((p) => (
-                    <button
-                      key={p.name}
-                      type="button"
-                      onClick={() => setForm((f) => ({ ...f, plan: p.name }))}
-                      className={cn(
-                        "rounded-xl border-2 p-4 text-left transition-colors",
-                        form.plan === p.name
-                          ? "border-teal bg-mint-soft"
-                          : "border-border bg-white hover:border-mint-light",
-                      )}
-                      aria-pressed={form.plan === p.name}
-                    >
-                      <span className="block font-extrabold tracking-tight text-teal-deep">{p.name}</span>
-                      <span className="mt-1 block text-sm leading-snug text-muted-foreground">{p.detail}</span>
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  No fixed price here — you get one fixed quote after I read your details.
-                </p>
+            <div className="sp-step on">
+              <p className="sp-group-label">Choose a plan</p>
+              <div className="sp-choices">
+                {PLANS.map((p) => (
+                  <label key={p.name} className="sp-choice">
+                    <input
+                      type="radio"
+                      name="sp-plan"
+                      checked={form.plan === p.name}
+                      onChange={() => setForm((f) => ({ ...f, plan: p.name }))}
+                    />
+                    <span className="box">
+                      <b>{p.name}</b>
+                      <small>{p.detail}</small>
+                    </span>
+                  </label>
+                ))}
               </div>
-              {field("Your budget", "budgetOption",
-                <select
-                  value={form.budgetOption}
-                  onChange={set("budgetOption")}
-                  className="h-11 w-full rounded-md border border-input bg-white px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                >
-                  {BUDGET_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>, true)}
-              {form.budgetOption === "custom" &&
-                field("Your custom amount", "customBudget",
-                  <Input className={inputCls} value={form.customBudget} onChange={set("customBudget")} placeholder="e.g. $500 – $1,500, or your own number" inputMode="text" />, true)}
+              <p className="sp-check-note" style={{ marginTop: 12 }}>
+                No fixed price here — you get one fixed quote after I read your
+                details.
+              </p>
+              <div className="sp-grid">
+                {field(
+                  "Your budget",
+                  "budgetOption",
+                  <select
+                    id="sp-budgetOption"
+                    value={form.budgetOption}
+                    onChange={set("budgetOption")}
+                  >
+                    {BUDGET_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>,
+                  { optional: true, full: form.budgetOption !== "custom" },
+                )}
+                {form.budgetOption === "custom" &&
+                  field(
+                    "Your custom amount",
+                    "customBudget",
+                    <input
+                      id="sp-customBudget"
+                      value={form.customBudget}
+                      onChange={set("customBudget")}
+                      placeholder="e.g. $500 – $1,500, or your own number"
+                    />,
+                    { optional: true },
+                  )}
+              </div>
 
-              <div className="rounded-xl bg-mist p-4 text-sm leading-relaxed">
-                <p className="font-extrabold tracking-tight text-teal-deep">Quick summary</p>
-                <p className="mt-1 text-muted-foreground">
-                  {form.name || "—"} · {form.services.join(", ") || "Service not chosen"}
-                  {form.website.trim() ? ` · ${form.website.trim()}` : ""}
-                  {form.plan ? ` · ${form.plan}` : ""}
-                  {` · Budget ${budgetLabel}`}
-                </p>
+              <div className="sp-summary">
+                <h3>Quick summary</h3>
+                <dl>
+                  <dt>Name</dt>
+                  <dd>{form.name.trim() || "—"}</dd>
+                  <dt>Services</dt>
+                  <dd>{form.services.join(", ") || "Service not chosen"}</dd>
+                  {form.website.trim() && (
+                    <>
+                      <dt>Website</dt>
+                      <dd>{form.website.trim()}</dd>
+                    </>
+                  )}
+                  <dt>Plan</dt>
+                  <dd>{form.plan || "Not sure yet"}</dd>
+                  <dt>Budget</dt>
+                  <dd>{budgetLabel}</dd>
+                </dl>
               </div>
             </div>
           )}
 
           {step === 4 && (
-            <div className="text-center">
-              <CheckCircle2 className="mx-auto size-16 text-teal" />
-              <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-teal-deep">
-                Request ready, {form.name.trim().split(" ")[0] || "thank you"}!
-              </h3>
-              <p className="mx-auto mt-2 max-w-md leading-relaxed text-muted-foreground">
-                Your details are written and ready. Tap one button below to send
-                them to me — WhatsApp is fastest. I reply within 24 hours with a
-                clear plan and a fixed quote.
-              </p>
-              <div className="mt-6 grid gap-3">
-                <Button asChild size="lg" className="h-12 bg-teal-gradient text-base font-bold text-white hover:opacity-90">
-                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle /> Send on WhatsApp
+            <div className="sp-step on">
+              <div className="sp-success">
+                <div className="sp-tick" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M4.5 12.5 L9.5 17.5 L19.5 6.5"
+                      stroke="#fff"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3>
+                  Request ready,{" "}
+                  <em>{form.name.trim().split(" ")[0] || "thank you"}!</em>
+                </h3>
+                <p>
+                  Your details are written and ready. Tap one button below to
+                  send them to me — WhatsApp is fastest. I reply within{" "}
+                  <b>24 hours</b> with a clear plan and a fixed quote.
+                </p>
+                <div className="sp-send">
+                  <a
+                    className="btn wa"
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Send on WhatsApp →
                   </a>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="h-12 border-teal/30 text-base font-bold text-teal hover:bg-mist hover:text-teal">
-                  <a href={mailtoHref}>
-                    <Mail /> Send by email
+                  <a className="btn solid" href={mailtoHref}>
+                    Send via email →
                   </a>
-                </Button>
+                </div>
+                <p>
+                  Prefer to talk first? WhatsApp {SITE.phoneDisplay} ·{" "}
+                  {SITE.email}
+                </p>
+                <button
+                  type="button"
+                  className="sp-done"
+                  onClick={() => setOpen(false)}
+                >
+                  Done
+                </button>
               </div>
-              <p className="mt-4 text-sm text-muted-foreground">
-                Prefer to talk first? WhatsApp {SITE.phoneDisplay} · {SITE.email}
-              </p>
             </div>
           )}
+        </form>
 
-          {step < 4 && (
-            <div className="mt-6 flex items-center justify-between gap-3">
-              {step > 1 ? (
-                <Button type="button" variant="outline" size="lg" className="h-11 border-teal/30 font-bold text-teal hover:bg-mist hover:text-teal" onClick={() => setStep(step - 1)}>
-                  <ArrowLeft /> Back
-                </Button>
-              ) : (
-                <span />
+        {step < 4 && (
+          <>
+            <p className="sp-note" style={{ marginTop: 22 }}>
+              Nothing is stored on this page — you review the message in your
+              own app before it sends.
+            </p>
+            <div className="sp-foot">
+              {step > 1 && (
+                <button
+                  type="button"
+                  className="btn ghost sp-back"
+                  onClick={() => setStep(step - 1)}
+                >
+                  ← Back
+                </button>
               )}
               {step < 3 ? (
-                <Button
+                <button
                   type="button"
-                  size="lg"
-                  className="h-11 bg-teal-gradient px-6 font-bold text-white hover:opacity-90"
+                  className="btn solid sp-next"
                   onClick={() => validateStep(step) && setStep(step + 1)}
                 >
-                  Next <ArrowRight />
-                </Button>
+                  Next →
+                </button>
               ) : (
-                <Button
+                <button
                   type="button"
-                  size="lg"
-                  className="h-11 bg-teal-gradient px-6 font-bold text-white hover:opacity-90"
+                  className="btn solid sp-submit"
                   onClick={submit}
                 >
-                  <Send /> Submit request
-                </Button>
+                  Submit request →
+                </button>
               )}
             </div>
-          )}
-        </div>
-      </DialogContent>
-    </Dialog>
+          </>
+        )}
+      </div>
+    </div>
   );
 }

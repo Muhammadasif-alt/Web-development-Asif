@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { PROJECTS } from "@/lib/projects-data";
-import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, personSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -12,10 +9,7 @@ import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { ContactCta } from "@/components/site/contact-cta";
 import { Faq } from "@/components/site/faq";
-import { StartProjectButton } from "@/components/site/start-project";
 import { HeroVideo } from "@/components/site/hero-video";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "About Asif Rao — Full-Stack Developer & SEO Specialist",
@@ -39,33 +33,69 @@ export const metadata: Metadata = {
   },
 };
 
+/* Preview FAQ questions, answered from the same facts as the page copy. */
 const ABOUT_FAQS = [
   {
-    q: "Where are you based, and which countries do you work with?",
+    q: "Where are you based, and which time zones do you cover?",
     a: "I am based in Bahawalpur, Pakistan, and work 100% remote with businesses in the US, UK, Australia, the UAE and Pakistan. Replies come within 24 hours, and calls are scheduled around your timezone.",
   },
   {
-    q: "How much experience do you have?",
-    a: "5+ years as a full-stack developer and SEO specialist, including 50+ projects delivered for US businesses through my company and employer work — from landscaping sites to legal and immigration SaaS platforms.",
+    q: "How much does a project cost?",
+    a: "Every project gets a fixed quote upfront, after a quick chat about your goals — scope, timeline and price agreed in writing before work starts. Budgets on the quote form start from $199, or you can enter your own custom amount.",
   },
   {
-    q: "What services do you offer?",
-    a: "Three core services — web development, SEO, and AI automation and agents — plus website rescue and maintenance support. Each service has its own page on this site with what is included.",
+    q: "Can you handle more than one service together?",
+    a: "Yes — that is the point of working with one developer. Web development, SEO and AI automation can run together so your website, rankings and enquiry follow-up all pull in the same direction, with website rescue and maintenance as support when you need them.",
   },
   {
-    q: "How do we start a project?",
-    a: "Tap Start a project anywhere on this site and answer three quick steps — your details, the services you need and your budget. I reply within 24 hours with a clear plan and a fixed quote before any work starts.",
+    q: "Do I own my website and accounts?",
+    a: "Yes. You own your website, domain and accounts. Everything is handed over cleanly at launch, documented so you — or any developer — can maintain it.",
   },
   {
-    q: "Do you offer support after launch?",
-    a: "Yes. Maintenance plans cover updates, backups, security, monitoring and small changes, handled by me directly — the developer who built your site.",
+    q: "What do you need from me to start?",
+    a: "A few lines about your business and what the website needs to achieve. Tick the services you need on the quote form, add your website link if you have one, and pick a budget — I reply within 24 hours with a clear plan and a fixed quote.",
+  },
+  {
+    q: "How fast will you reply?",
+    a: "Within 24 hours, every enquiry. Rescue work is prioritised: a diagnosis and fixed quote within 24 hours.",
   },
 ];
 
 const STACK = [
   "WordPress", "Shopify", "WooCommerce", "Elementor", "Laravel", "PHP",
-  "Next.js", "React", "Node.js", "Express", "TypeScript", "MongoDB",
-  "PostgreSQL", "Tailwind CSS", "SEO", "AI Automation",
+  "React", "Next.js", "Node.js", "TypeScript", "MongoDB", "Tailwind CSS",
+];
+
+const FACTS: [string, ReactNode][] = [
+  ["Experience", <>5<span>+</span> years</>],
+  ["Projects delivered", <>50<span>+</span> for US businesses</>],
+  ["Based in", "Bahawalpur, Pakistan"],
+  ["Working with", "US · UK · AU · UAE · PK"],
+  ["Reply time", "Within 24 hours"],
+  ["Availability", "Worldwide — 100% remote"],
+  ["Pricing", "Fixed quote, upfront"],
+];
+
+const BEST = [
+  ["Web Development", "Websites, stores and platforms on WordPress, Shopify, Laravel and Next.js — fast, responsive and built to turn visitors into enquiries."],
+  ["SEO & Growth", "Technical SEO, local pages and content that answers real customer questions, with reporting you can check yourself."],
+  ["AI Automation & Agents", "Instant enquiry replies, lead follow-ups and workflow automation connected to your website, WhatsApp and email."],
+  ["Website Rescue", "Support when it matters most: a down, broken or stuck website diagnosed, fixed and deployed — fixed quote within 24 hours."],
+  ["Maintenance & Support", "Updates, backups, monitoring and small changes handled every month, so the site keeps working after launch."],
+];
+
+const VALUES = [
+  ["Direct with the developer", "You talk to the person doing the work — no account managers, no hand-offs, no lost messages."],
+  ["Fixed quote upfront", "Scope, timeline and price agreed in writing before work starts, so the budget never drifts quietly."],
+  ["Live preview, real progress", "Work happens on a preview link you can open any time, with updates you can actually see."],
+  ["Support after launch", "Handover, training and optional maintenance — your site keeps working long after launch day."],
+];
+
+const EXPERTISE: [string, string[]][] = [
+  ["Frontend", ["React", "Next.js", "TypeScript", "Tailwind CSS", "Responsive Design"]],
+  ["Backend & Apps", ["Laravel", "PHP", "Node.js", "MongoDB", "APIs", "Payments"]],
+  ["CMS & E-commerce", ["WordPress", "Elementor", "WooCommerce", "Shopify", "Liquid"]],
+  ["Growth & Automation", ["Technical SEO", "Local SEO", "AI Search / GEO", "AI Agents", "Lead Follow-up", "Website Maintenance"]],
 ];
 
 export default function AboutPage() {
@@ -83,244 +113,204 @@ export default function AboutPage() {
       />
       <Navbar />
       <main>
-        {/* ===== ABOUT HERO — black blazer video, light teal gradient on text side ===== */}
-        <section className="relative overflow-hidden bg-teal-deep">
-          <HeroVideo
-            src="/asif-about-blazer.mp4"
-            poster="/asif-about-blazer-poster.jpg"
-            className="object-[72%_center] lg:object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(100deg,rgba(0,64,70,0.92)_0%,rgba(0,98,104,0.78)_45%,rgba(0,129,135,0.45)_78%,rgba(0,129,135,0.20)_100%)]"
-          />
-          <div className="relative mx-auto w-full max-w-[1440px] px-5 py-20 lg:px-10 lg:py-28">
-            <p className="text-sm font-bold tracking-[0.2em] text-mint-light uppercase">About me</p>
-            <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-white [text-shadow:0_2px_20px_rgba(0,64,70,0.85)] lg:text-6xl">
-              Hi, I&apos;m Asif — a developer who ships.
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90 [text-shadow:0_1px_14px_rgba(0,64,70,0.85)]">
-              Full-stack developer and SEO specialist based in Bahawalpur,
-              Pakistan, working with businesses in the US, UK, Australia, the
-              UAE and Pakistan — 100% remote, replies within 24 hours.
-            </p>
-            <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
-              {[
-                ["5+", "Years of experience"],
-                ["50+", "Projects delivered"],
-                [`${PROJECTS.length}`, "Live projects listed here"],
-                ["24h", "Reply time"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <dd className="text-3xl font-extrabold text-white">{value}</dd>
-                  <dt className="mt-1 text-sm text-white/60">{label}</dt>
-                </div>
-              ))}
-            </dl>
+        {/* ===== ABOUT HERO — black blazer video ===== */}
+        <section className="hero-v hero-about">
+          <HeroVideo src="/asif-about-blazer.mp4" poster="/asif-about-blazer-poster.jpg" />
+          <div className="hero-shade" aria-hidden="true" />
+          <div className="wrap">
+            <div className="hero-inner">
+              <p className="crumb">
+                <Link href="/">Home</Link> / About
+              </p>
+              <p className="eyebrow">About me</p>
+              <h1>
+                Hi, I&apos;m Asif — a developer <em>who ships.</em>
+              </h1>
+              <p className="hero-sub">
+                Full-stack developer &amp; SEO specialist with <b>5+ years</b> building
+                websites, stores and platforms for businesses in the US, UK,
+                Australia, the UAE and Pakistan — 100% remote, reply within 24 hours.
+              </p>
+              <div className="hero-ctas">
+                <Link className="btn gold" href="/projects">
+                  View my work →
+                </Link>
+                <Link className="btn light" href="/contact">
+                  Start a project
+                </Link>
+              </div>
+              <p className="hero-live">
+                <i aria-hidden="true" /> Open for new projects · Reply within 24 hours
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="bg-white">
-          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
-            <div className="overflow-hidden rounded-2xl">
-              <Image
-                src="/desk-code.png"
-                alt="A developer workspace with code on screen"
-                width={1536}
-                height={1024}
-                className="aspect-[3/2] w-full object-cover"
-              />
+        {/* ===== MY STORY ===== */}
+        <section>
+          <div className="wrap about-grid">
+            <div className="about-copy">
+              <p className="eyebrow">My story</p>
+              <h2>
+                One developer, <em>start to finish.</em>
+              </h2>
+              <p>
+                For <b>5+ years</b> I have built web apps, online stores and business
+                websites for clients in the <b>US, UK, Australia, the UAE and
+                Pakistan</b> — including <b>50+ projects for US businesses</b>{" "}
+                delivered through my company work.
+              </p>
+              <p>
+                I work across the full stack — React, Node and Laravel for custom
+                products; WordPress and Shopify for content and commerce — so every
+                project gets the right tool instead of being forced into the same one.
+              </p>
+              <p>
+                You work directly with the developer doing the work. No account
+                managers, no hand-off, no disappearing once the invoice clears. You
+                always know what is being built, why, and what it costs.
+              </p>
+              <div className="stack">
+                {STACK.map((t) => (
+                  <i key={t}>{t}</i>
+                ))}
+              </div>
             </div>
             <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-teal lg:text-4xl">
-                The right tool for every project
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                For 5+ years I have built web apps, online stores and business
-                websites — including 50+ projects delivered for US businesses
-                through my company and employer work. I work across the full
-                stack: React, Node and Laravel for custom products; WordPress
-                and Shopify for content and commerce. Every project gets the
-                right tool instead of being forced into the same one.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                I focus on what moves your numbers: fast pages, solid search
-                rankings, clean code and interfaces that turn visitors into
-                clients. You always know what is being built, why, and what it
-                costs — no black box, no bloated templates.
-              </p>
-              <ul className="mt-7 space-y-3">
-                {[
-                  "One developer for design, front-end, back-end and deployment",
-                  "Fixed quote before work starts, progress visible every week",
-                  "SEO and speed built in from day one, never an extra",
-                  "Support after launch from the person who built the site",
-                ].map((point) => (
-                  <li key={point} className="flex gap-3 leading-relaxed text-teal">
-                    <Check className="mt-1 size-5 shrink-0 text-mint" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-mist">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-20">
-            <h2 className="text-3xl font-extrabold tracking-tight text-teal lg:text-4xl">
-              What I work with
-            </h2>
-            <div className="mt-8 flex flex-wrap gap-2.5">
-              {STACK.map((t) => (
-                <Badge key={t} variant="outline" className="border-teal/20 bg-white px-4 py-1.5 text-sm font-semibold text-teal">
-                  {t}
-                </Badge>
-              ))}
-            </div>
-
-            <h2 className="mt-16 text-3xl font-extrabold tracking-tight text-teal lg:text-4xl">
-              How I can help
-            </h2>
-            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {SERVICES.map((s) => (
-                <div key={s.slug} className="border-t-2 border-mint pt-5">
-                  <s.icon className="size-7 text-mint" />
-                  <h3 className="mt-3 text-xl font-extrabold text-teal">{s.name}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.tagline}</p>
-                  <Link
-                    href={`/services/${s.slug}`}
-                    className="mt-3 inline-flex items-center gap-1.5 font-semibold text-teal underline decoration-mint decoration-2 underline-offset-4 hover:text-mint"
-                  >
-                    Explore service <ArrowRight className="size-4" />
-                  </Link>
-                </div>
-              ))}
-              <div className="border-t-2 border-teal pt-5">
-                <h3 className="text-xl font-extrabold text-teal">See the work</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
-                  {PROJECTS.length} live projects — landscaping, legal tech,
-                  immigration, e-commerce and web apps.
+              <div className="about-panel">
+                <p className="big">
+                  5<span>+</span> years
                 </p>
-                <Button asChild className="mt-4 bg-teal font-semibold text-white hover:bg-teal-deep">
-                  <Link href="/projects">
-                    All work <ArrowRight />
-                  </Link>
-                </Button>
+                <p>
+                  Building websites, stores and platforms end to end — design, code,
+                  launch, SEO and automation under one roof.
+                </p>
+                <div className="about-nums">
+                  <div>
+                    <b>
+                      50<span>+</span>
+                    </b>
+                    <small>Projects for US businesses through my company work</small>
+                  </div>
+                  <div>
+                    <b>
+                      5 <span>countries</span>
+                    </b>
+                    <small>Clients in the US, UK, Australia, UAE &amp; Pakistan</small>
+                  </div>
+                </div>
+              </div>
+              <div>
+                {FACTS.map(([label, value]) => (
+                  <div className="fact" key={label}>
+                    <small>{label}</small>
+                    <b>{value}</b>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
+        {/* ===== WHAT I DO BEST ===== */}
+        <section style={{ background: "#f2f8f8" }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow">What I do best</p>
+                <h2>
+                  Three core services, <em>plus support</em> when you need it
+                </h2>
+              </div>
+              <p>
+                One developer across build, rankings and automation — so your
+                website, SEO and enquiry follow-up all pull in the same direction.
+              </p>
+            </div>
+            <div className="inc-grid">
+              {BEST.map(([title, desc], i) => (
+                <div className="inc" key={title}>
+                  <span className="inc-num">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* ===== HOW I WORK ===== */}
-        <section className="bg-white">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-            <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">How I work</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-              Clear scope, fixed quote, visible progress
-            </h2>
-            <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {[
-                ["1. Tell me the goal", "Use the Start a project form or WhatsApp. Tell me the problem, the services you need and your budget — three quick steps."],
-                ["2. Plan & fixed quote", "Within 24 hours you get a clear plan, timeline and one fixed quote. No open-ended hourly billing, no surprises."],
-                ["3. Build in the open", "Work happens in stages on a live preview link, so you see real progress and comment before anything goes live."],
-                ["4. Launch & support", "Testing, go-live and a clean handover — then maintenance and support from the person who built it."],
-              ].map(([title, desc]) => (
-                <div key={title} className="border-t-2 border-mint pt-5">
-                  <h3 className="text-xl font-extrabold text-teal">{title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{desc}</p>
+        <section>
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow">How I work</p>
+                <h2>
+                  Clear scope. Fixed quote. <em>No surprises.</em>
+                </h2>
+              </div>
+              <p>
+                The same working style on every project, whether it is a $199 fix
+                or a full platform.
+              </p>
+            </div>
+            <div className="values-grid">
+              {VALUES.map(([title, desc], i) => (
+                <div className="step" key={title}>
+                  <b>{String(i + 1).padStart(2, "0")}</b>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ===== WHY WORK WITH ME ===== */}
-        <section className="bg-teal-gradient-deep">
-          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
-            <div>
-              <p className="text-sm font-bold tracking-[0.2em] text-mint-light uppercase">Why work with me</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-white lg:text-5xl">
-                You deal with the developer, not a sales layer
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-white/80">
-                No account managers, no hand-offs, no black box. The person who
-                quotes your project is the person who designs, builds, ranks
-                and supports it — and tells you honestly when something is not
-                worth your money.
+        {/* ===== EXPERTISE ===== */}
+        <section style={{ background: "#f2f8f8" }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow">Expertise</p>
+                <h2>
+                  The tools behind <em>the work</em>
+                </h2>
+              </div>
+              <p>
+                Chosen per project, not forced on every project — the right stack
+                for your goals and budget.
               </p>
-              <StartProjectButton size="lg" className="mt-8 h-12 bg-white px-7 text-base font-bold text-teal-deep hover:bg-mint-soft">
-                Start a project <ArrowRight />
-              </StartProjectButton>
             </div>
-            <ul className="space-y-5">
-              {[
-                ["Full stack, one person", "Design, front-end, back-end, SEO, ads, security and deployment — nothing falls between teams."],
-                ["Honest scope & pricing", "Fixed quote before work starts. If a cheaper route does the job, I will say so."],
-                ["Built to perform", "Fast loads, clean code, schema and Core Web Vitals from day one — never sold as an extra."],
-                ["Support after launch", "Updates, backups, security and small changes handled monthly, replies within 24 hours."],
-              ].map(([title, desc]) => (
-                <li key={title} className="flex gap-3">
-                  <Check className="mt-1 size-5 shrink-0 text-mint-light" />
-                  <span>
-                    <span className="block text-lg font-extrabold text-white">{title}</span>
-                    <span className="mt-1 block leading-relaxed text-white/75">{desc}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ===== INDUSTRIES & NUMBERS ===== */}
-        <section className="bg-white">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-            <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">Industries</p>
-            <h2 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-              Trades, stores and platforms — built around how each one sells
-            </h2>
-            <div className="mt-10 flex flex-wrap gap-2.5">
-              {[
-                "Landscaping & roofing", "Construction", "Legal tech", "Immigration",
-                "E-commerce & retail", "Real estate", "Healthcare", "Education",
-                "Accounting & finance", "Home services", "SaaS platforms", "Local businesses",
-              ].map((t) => (
-                <Badge key={t} variant="outline" className="border-teal/20 bg-mist px-4 py-1.5 text-sm font-semibold text-teal">
-                  {t}
-                </Badge>
-              ))}
-            </div>
-            <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-teal/15 pt-10 lg:grid-cols-4">
-              {[
-                ["5+", "Years of experience"],
-                ["50+", "Projects delivered"],
-                [`${PROJECTS.length}`, "Live projects listed here"],
-                ["24h", "Reply time, fixed quote"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <dd className="text-4xl font-extrabold text-teal">{value}</dd>
-                  <dt className="mt-1 font-semibold text-muted-foreground">{label}</dt>
+            <div className="exp-grid">
+              {EXPERTISE.map(([title, items]) => (
+                <div className="exp-card" key={title}>
+                  <h3>{title}</h3>
+                  <div className="stack">
+                    {items.map((t) => (
+                      <i key={t}>{t}</i>
+                    ))}
+                  </div>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
 
-        {/* ===== ABOUT FAQ ===== */}
-        <section className="bg-mist">
-          <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:px-10 lg:py-24">
-            <div>
-              <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">FAQ</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal">
-                Questions about working with me
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                Anything else on your mind? Start a project or send a message —
-                I reply within 24 hours.
-              </p>
-            </div>
-            <Faq items={ABOUT_FAQS} />
+        {/* ===== FAQ ===== */}
+        <section>
+          <div className="wrap">
+            <Faq
+              items={ABOUT_FAQS}
+              eyebrow="FAQ"
+              title={
+                <>
+                  Working with me, <em>answered.</em>
+                </>
+              }
+              lead="The questions clients ask before we start. Anything else? Use the form below — I reply within 24 hours."
+            />
           </div>
         </section>
 

@@ -1,19 +1,22 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
 import {
   PROJECTS,
   PROJECT_FILTERS,
+  projectShot,
   type ProjectCategory,
 } from "@/lib/projects-data";
-import { ProjectRow } from "@/components/site/project-row";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 type Filter = (typeof PROJECT_FILTERS)[number];
 
-/** Filterable list of every live project. Filter buttons are shadcn Buttons. */
+/**
+ * Filterable list of every live project — preview style: filter pills on
+ * top, then full-width .project rows (big screenshot, text beside it,
+ * alternating sides). Categories are the repo's own.
+ */
 export function ProjectsExplorer() {
   const [filter, setFilter] = useState<Filter>("All");
 
@@ -27,44 +30,65 @@ export function ProjectsExplorer() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-        {PROJECT_FILTERS.map((f) => {
-          const count =
-            f === "All"
-              ? PROJECTS.length
-              : PROJECTS.filter((p) => p.category === f).length;
-          const active = filter === f;
-          return (
-            <Button
-              key={f}
-              role="tab"
-              aria-selected={active}
-              onClick={() => setFilter(f)}
-              variant={active ? "default" : "outline"}
-              className={cn(
-                "rounded-full font-semibold",
-                active
-                  ? "bg-teal text-white hover:bg-teal-deep"
-                  : "border-teal/25 bg-transparent text-teal hover:bg-mist"
-              )}
-            >
-              {f}
-              <span className={cn("font-mono text-xs", active ? "text-mint" : "text-mint")}>
-                {count}
-              </span>
-            </Button>
-          );
-        })}
+      <div className="filters" role="tablist" aria-label="Filter projects">
+        {PROJECT_FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            role="tab"
+            aria-selected={filter === f}
+            className={filter === f ? "active" : undefined}
+            onClick={() => setFilter(f)}
+          >
+            {f === "All" ? "All work" : f}
+          </button>
+        ))}
       </div>
 
-      <p className="mt-6 text-muted-foreground" aria-live="polite">
+      <p className="count-note" aria-live="polite" style={{ marginBottom: 8 }}>
         Showing {visible.length} of {PROJECTS.length} live projects
         {filter !== "All" ? ` in ${filter}` : ""}.
       </p>
 
-      <div className="mt-12 flex flex-col gap-16 lg:gap-24">
+      <div>
         {visible.map((p, i) => (
-          <ProjectRow key={p.title} project={p} index={i} flip={i % 2 === 1} />
+          <article key={p.title} className={`project${i % 2 === 1 ? " flip" : ""}`}>
+            <a
+              className="p-img"
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${p.title} — view live site`}
+            >
+              <Image
+                src={projectShot(p.url)}
+                alt={`${p.title} website`}
+                width={1100}
+                height={688}
+                sizes="(max-width: 1020px) 100vw, 55vw"
+              />
+            </a>
+            <div>
+              <p className="p-cat">
+                {p.tag === p.category ? p.category : `${p.category} · ${p.tag}`}
+              </p>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+              <div className="p-tags">
+                {p.stack.map((t) => (
+                  <i key={t}>{t}</i>
+                ))}
+              </div>
+              <a
+                className="p-link"
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View live site ↗
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     </div>

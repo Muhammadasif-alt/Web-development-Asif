@@ -1,62 +1,73 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 
 import { projectShot, type Project } from "@/lib/projects-data";
-import { Badge } from "@/components/ui/badge";
 
 /**
- * One project as a grid tile — used on the home Selected Work grid
- * (3 per row on desktop). Big screenshot on top, plain text below.
+ * One project as a preview-style selected-work card (.sel-card):
+ * 16/10 screenshot, category + number meta row, title, description,
+ * tag pills and an underlined "View live site" link.
+ *
+ * Props stay { project, index } so existing callers keep working.
+ * `label`, `desc` and `tags` optionally override the project data —
+ * the home page passes the exact preview copy for its six selected
+ * projects, while other pages fall back to lib/projects-data.ts.
+ * `total` controls the "01 / 06" counter (omit/null to hide it).
  */
 export function ProjectCard({
   project,
   index,
+  label,
+  desc,
+  tags,
+  total = 6,
 }: {
   project: Project;
   index: number;
+  label?: string;
+  desc?: string;
+  tags?: string[];
+  total?: number | null;
 }) {
+  const pills = tags ?? project.stack;
   return (
-    <article className="flex flex-col">
+    <article className="sel-card">
       <a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group block overflow-hidden rounded-2xl bg-mist"
+        className="p-img"
         aria-label={`${project.title} — view live site`}
       >
         <Image
           src={projectShot(project.url)}
-          alt={`${project.title} website`}
+          alt={`${project.title} website screenshot`}
           width={900}
-          height={675}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          height={563}
+          sizes="(max-width: 640px) 100vw, (max-width: 1020px) 50vw, 33vw"
         />
       </a>
-      <p className="mt-5 font-mono text-sm font-semibold text-mint">
-        {String(index + 1).padStart(2, "0")} — {project.category}
-      </p>
-      <h3 className="mt-1.5 text-2xl font-extrabold tracking-tight text-teal">
-        {project.title}
-      </h3>
-      <p className="mt-2 flex-1 leading-relaxed text-muted-foreground">
-        {project.desc}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Badge variant="mint">{project.tag}</Badge>
-        {project.stack.map((t) => (
-          <Badge key={t} variant="outline" className="border-border text-muted-foreground">
-            {t}
-          </Badge>
+      <div className="sel-meta">
+        <p className="p-cat">{label ?? project.category}</p>
+        {total ? (
+          <span className="sel-num">
+            {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+        ) : null}
+      </div>
+      <h3>{project.title}</h3>
+      <p>{desc ?? project.desc}</p>
+      <div className="p-tags">
+        {pills.map((t) => (
+          <i key={t}>{t}</i>
         ))}
       </div>
       <a
         href={project.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal underline decoration-mint decoration-2 underline-offset-4 transition-colors hover:text-mint"
+        className="p-link"
       >
-        View live site <ArrowUpRight className="size-4" />
+        View live site ↗
       </a>
     </article>
   );

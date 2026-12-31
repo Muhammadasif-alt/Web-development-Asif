@@ -1,171 +1,111 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu } from "lucide-react";
+import { ArrowRight, Bot, Code2, LifeBuoy, Search, Wrench } from "lucide-react";
 
-import { SERVICES } from "@/lib/services";
-import { SITE } from "@/lib/site";
-import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
 import { Logo } from "@/components/site/logo";
-import { cn } from "@/lib/utils";
-import { StartProjectButton } from "@/components/site/start-project";
+import { openStartProject } from "@/components/site/start-project";
 
-/* Order: Home, About, Services (dropdown), then the rest. */
-const LINKS_BEFORE_SERVICES = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+/** Preview nav labels (footer/dropdown wording) mapped to service routes. */
+/* Services dropdown: live wala design Asif ne rakhnay ko kaha hai —
+   icon + teal name + chhoti description, hover halka teal, neeche All services. */
+const SERVICE_LINKS = [
+  { label: "Web Development", href: "/services/web-development", icon: Code2, desc: "Websites, online stores and web apps — built fast, built to rank." },
+  { label: "SEO", href: "/services/seo", icon: Search, desc: "Technical and on-page SEO that turns searches into enquiries." },
+  { label: "AI Automation & Agents", href: "/services/ai-automation", icon: Bot, desc: "AI workflows and agents that follow up, qualify and save hours." },
+  { label: "Website Rescue", href: "/services/website-rescue", icon: LifeBuoy, desc: "Site down, broken, or stuck before launch? I get it back." },
+  { label: "Maintenance & Support", href: "/services/maintenance-support", icon: Wrench, desc: "Updates, backups, security and fixes — handled every month." },
 ] as const;
 
-const LINKS_AFTER_SERVICES = [
-  { label: "Work", href: "/projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
-] as const;
-
-
-/** Site header — shadcn NavigationMenu (Services dropdown) + Sheet mobile menu. */
+/**
+ * Site header — preview style: fixed, white 92% + blur, 72px tall.
+ * Home / About / Services (hover dropdown) / Work / Blog / Contact,
+ * "Open for new projects" dot and a gradient Start a project pill that
+ * opens the StartProjectDialog (mounted once in the root layout).
+ */
 export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
+    <header className="site-header">
+      <div className="wrap nav">
         <Logo />
 
-        <NavigationMenu className="hidden lg:flex" viewport={false}>
-          <NavigationMenuList>
-            {LINKS_BEFORE_SERVICES.map((l) => (
-              <NavigationMenuItem key={l.href}>
-                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "text-[15px] font-semibold text-teal")}>
-                  <Link href={l.href}>{l.label}</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-            <NavigationMenuItem>
-              <NavigationMenuTrigger className="text-[15px] font-semibold text-teal">
-                Services
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[560px] gap-1 p-2">
-                  {SERVICES.map((s) => (
-                    <li key={s.slug}>
-                      <NavigationMenuLink asChild>
-                        <Link href={`/services/${s.slug}`} className="flex-row items-start gap-3 p-3">
-                          <s.icon className="mt-0.5 size-5 shrink-0 text-mint" />
-                          <span>
-                            <span className="block text-sm font-semibold text-teal">{s.name}</span>
-                            <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">
-                              {s.tagline}
-                            </span>
-                          </span>
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                  <li>
-                    <NavigationMenuLink asChild>
-                      <Link
-                        href="/services"
-                        className="flex-row items-center gap-2 p-3 text-sm font-semibold text-teal"
-                      >
-                        All services <ArrowRight className="size-4 text-mint" />
-                      </Link>
-                    </NavigationMenuLink>
-                  </li>
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            {LINKS_AFTER_SERVICES.map((l) => (
-              <NavigationMenuItem key={l.href}>
-                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), "text-[15px] font-semibold text-teal")}>
-                  <Link href={l.href}>{l.label}</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
+        <nav className="nav-links" aria-label="Main">
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <span className="nav-item">
+            <Link href="/services" aria-haspopup="true">
+              Services <span aria-hidden="true" style={{ fontSize: 11 }}>▾</span>
+            </Link>
+            <span className="dropdown svc-dropdown" role="menu" aria-label="Services">
+              {SERVICE_LINKS.map((s) => (
+                <Link key={s.href} href={s.href} role="menuitem" className="svc-dd-item">
+                  <s.icon aria-hidden="true" />
+                  <span>
+                    <b>{s.label}</b>
+                    <small>{s.desc}</small>
+                  </span>
+                </Link>
+              ))}
+              <Link href="/services" role="menuitem" className="svc-dd-all">
+                All services <ArrowRight aria-hidden="true" />
+              </Link>
+            </span>
+          </span>
+          <Link href="/projects">Work</Link>
+          <Link href="/blog">Blog</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
 
-        <div className="flex items-center gap-2">
-          <StartProjectButton className="hidden bg-teal font-semibold text-white hover:bg-teal-deep sm:inline-flex">Start a project <ArrowRight /></StartProjectButton>
-
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
-                <Menu className="size-6 text-teal" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[86vw] max-w-sm bg-white">
-              <SheetHeader>
-                <SheetTitle className="text-left">
-                  <Logo />
-                </SheetTitle>
-              </SheetHeader>
-              <nav className="flex flex-col gap-1 overflow-y-auto px-4 pb-6" aria-label="Mobile">
-                {LINKS_BEFORE_SERVICES.map((l) => (
-                  <SheetClose asChild key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="rounded-md px-2 py-2.5 text-base font-semibold text-teal hover:bg-mist"
-                    >
-                      {l.label}
-                    </Link>
-                  </SheetClose>
-                ))}
-                <p className="px-2 pt-3 text-xs font-bold tracking-[0.18em] text-mint uppercase">
-                  Services
-                </p>
-                {SERVICES.map((s) => (
-                  <SheetClose asChild key={s.slug}>
-                    <Link
-                      href={`/services/${s.slug}`}
-                      className="flex items-center gap-3 rounded-md px-2 py-2.5 text-base font-semibold text-teal hover:bg-mist"
-                    >
-                      <s.icon className="size-5 text-mint" /> {s.name}
-                    </Link>
-                  </SheetClose>
-                ))}
-                <Separator className="my-3" />
-                {LINKS_AFTER_SERVICES.map((l) => (
-                  <SheetClose asChild key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="rounded-md px-2 py-2.5 text-base font-semibold text-teal hover:bg-mist"
-                    >
-                      {l.label}
-                    </Link>
-                  </SheetClose>
-                ))}
-                <Separator className="my-3" />
-                <SheetClose asChild>
-                  <StartProjectButton className="mt-1 w-full bg-teal font-semibold text-white hover:bg-teal-deep">Start a project <ArrowRight /></StartProjectButton>
-                </SheetClose>
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="px-2 pt-3 text-sm font-medium text-muted-foreground"
-                >
-                  {SITE.email}
-                </a>
-              </nav>
-            </SheetContent>
-          </Sheet>
+        <div className="nav-cta">
+          <span className="avail">
+            <i aria-hidden="true" />
+            Open for new projects
+          </span>
+          <button type="button" className="btn solid" onClick={() => openStartProject()}>
+            Start a project
+          </button>
+          <button
+            type="button"
+            className="burger"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? "✕" : "☰"}
+          </button>
         </div>
       </div>
+
+      <nav className={`mobile-menu${menuOpen ? " open" : ""}`} aria-label="Mobile">
+        <Link href="/" onClick={close}>Home</Link>
+        <Link href="/about" onClick={close}>About</Link>
+        <Link href="/services" onClick={close}>Services</Link>
+        <span className="sub">
+          {SERVICE_LINKS.map((s) => (
+            <Link key={s.href} href={s.href} onClick={close}>
+              {s.label}
+            </Link>
+          ))}
+        </span>
+        <Link href="/projects" onClick={close}>Work</Link>
+        <Link href="/blog" onClick={close}>Blog</Link>
+        <Link href="/contact" onClick={close}>Contact</Link>
+        <button
+          type="button"
+          className="btn solid"
+          style={{ width: "100%", justifyContent: "center", marginTop: 20 }}
+          onClick={() => {
+            close();
+            openStartProject();
+          }}
+        >
+          Start a project
+        </button>
+      </nav>
     </header>
   );
 }

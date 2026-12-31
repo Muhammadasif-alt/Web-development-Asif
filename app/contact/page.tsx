@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Clock, Globe, Mail, MessageCircle } from "lucide-react";
 
 import { SITE } from "@/lib/site";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -31,14 +30,6 @@ export const metadata: Metadata = {
   },
 };
 
-const DETAILS = [
-  { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: MessageCircle, label: "Phone / WhatsApp", value: SITE.phoneDisplay, href: SITE.whatsapp },
-  { icon: Clock, label: "Reply time", value: "Within 24 hours", href: undefined },
-  { icon: Globe, label: "Location", value: "Remote — working worldwide", href: undefined },
-  { icon: BadgeCheck, label: "Quote", value: "Fixed quote before work starts", href: undefined },
-] as const;
-
 export default function ContactPage() {
   return (
     <>
@@ -52,61 +43,98 @@ export default function ContactPage() {
       <main>
         <PageHero
           eyebrow="Contact"
-          title="Let's start your project"
+          crumb="Contact"
+          title={
+            <>
+              Let&apos;s start <em>your project</em>
+            </>
+          }
           text="Tell me what you want to build and I'll reply within 24 hours with a clear plan and a fixed quote. No obligation — just an honest next step."
-          image="/services/web-development-hero.webp"
-          imageAlt="Developers reviewing code on a large screen"
-        />
+          image="/services/hero-hub-poster.jpg"
+          imageAlt="Dark developer desk with code on multiple monitors"
+        >
+          <a className="btn gold" href={`mailto:${SITE.email}`}>
+            ✉️ Email me
+          </a>
+          <a
+            className="btn light"
+            href={SITE.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            💬 WhatsApp {SITE.phoneDisplay}
+          </a>
+        </PageHero>
 
-        <section className="bg-mist">
-          <div className="mx-auto grid w-full max-w-[1440px] gap-12 px-5 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:px-10 lg:py-24">
-            <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-teal">
-                Direct contact
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                You deal with me directly — the developer who will do the work.
-                Email or WhatsApp, whichever is easier.
-              </p>
-              <dl className="mt-10 space-y-7">
-                {DETAILS.map((d) => (
-                  <div key={d.label} className="flex gap-4">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-teal">
-                      <d.icon className="size-5 text-mint-light" />
-                    </span>
-                    <div>
-                      <dt className="text-sm font-bold tracking-wide text-muted-foreground uppercase">
-                        {d.label}
-                      </dt>
-                      <dd className="mt-0.5 text-lg font-bold text-teal">
-                        {d.href ? (
-                          <a href={d.href} className="transition-colors hover:text-mint">
-                            {d.value}
-                          </a>
-                        ) : (
-                          d.value
-                        )}
-                      </dd>
-                    </div>
-                  </div>
-                ))}
-              </dl>
-              <h3 className="mt-12 text-sm font-bold tracking-[0.18em] text-mint uppercase">
-                Follow my work
-              </h3>
-              <SocialLinks dark={false} className="mt-4" />
-            </div>
+        <section style={{ background: "#f2f8f8" }}>
+          <div className="wrap contact-page-grid">
+            <ContactForm />
 
-            <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-10">
-              <h2 className="text-2xl font-extrabold tracking-tight text-teal">
-                Project enquiry
+            <div className="contact-panel">
+              <p className="eyebrow">Direct contact</p>
+              <h2>
+                Talk to the developer, <em>not a salesperson</em>
               </h2>
-              <p className="mt-2 leading-relaxed text-muted-foreground">
-                A few lines is enough to start. The more you share about goals
-                and timeline, the sharper the quote.
+              <p>
+                You work directly with me from first message to launch. Pick
+                whichever channel suits you:
               </p>
-              <div className="mt-8">
-                <ContactForm />
+
+              <a className="c-line" href={`mailto:${SITE.email}`}>
+                <span className="ic" aria-hidden="true">
+                  ✉️
+                </span>
+                <span>
+                  <small>Email</small>
+                  {SITE.email}
+                </span>
+              </a>
+              <a
+                className="c-line"
+                href={SITE.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="ic" aria-hidden="true">
+                  💬
+                </span>
+                <span>
+                  <small>Phone / WhatsApp</small>
+                  {SITE.phoneDisplay}
+                </span>
+              </a>
+              <div className="c-line">
+                <span className="ic" aria-hidden="true">
+                  🌍
+                </span>
+                <span>
+                  <small>Availability</small>
+                  Remote — working worldwide
+                </span>
+              </div>
+              <div className="c-line">
+                <span className="ic" aria-hidden="true">
+                  📍
+                </span>
+                <span>
+                  <small>Based in</small>
+                  Bahawalpur, Pakistan
+                </span>
+              </div>
+
+              <SocialLinks className="foot-social" />
+
+              <div className="contact-assure">
+                <div>
+                  <b>
+                    24<span>h</span>
+                  </b>
+                  <small>Reply within 24 hours, every enquiry</small>
+                </div>
+                <div>
+                  <b>Fixed quote</b>
+                  <small>Scope, timeline and price agreed upfront</small>
+                </div>
               </div>
             </div>
           </div>

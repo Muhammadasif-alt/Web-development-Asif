@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
-import { PROJECTS, SELECTED_PROJECTS } from "@/lib/projects-data";
+import { PROJECTS } from "@/lib/projects-data";
 import { MAIN_SERVICES, SUPPORT_SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { businessSchema, faqSchema, personSchema, websiteSchema } from "@/lib/schema";
@@ -13,9 +11,6 @@ import { Footer } from "@/components/site/footer";
 import { HeroVideo } from "@/components/site/hero-video";
 import { ProjectCard } from "@/components/site/project-card";
 import { ContactCta } from "@/components/site/contact-cta";
-import { Faq } from "@/components/site/faq";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { StartProjectButton } from "@/components/site/start-project";
 
 export const metadata: Metadata = {
@@ -40,233 +35,276 @@ export const metadata: Metadata = {
   },
 };
 
+/* Hero stats band — preview copy, preview order. */
 const STATS = [
-  { value: "5+", label: "Years of experience" },
-  { value: "50+", label: "Projects delivered" },
-  { value: "24h", label: "Reply time" },
-  { value: "100%", label: "Remote, worldwide" },
+  {
+    value: (
+      <>
+        50<span>+</span>
+      </>
+    ),
+    label: "Projects for US businesses through my company work",
+  },
+  {
+    value: (
+      <>
+        5<span>+</span>
+      </>
+    ),
+    label: "Years of experience, full stack & SEO",
+  },
+  {
+    value: <>US · UK · AU</>,
+    label: "Clients also in the UAE & Pakistan — 100% remote",
+  },
+  {
+    value: (
+      <>
+        24<span>h</span>
+      </>
+    ),
+    label: "Reply time, every enquiry",
+  },
 ];
 
+/* Marquee tech strip — preview list, duplicated for the loop. */
 const TECH = [
-  "WordPress", "Shopify", "WooCommerce", "Laravel", "PHP", "Next.js",
-  "React", "Node.js", "TypeScript", "MongoDB", "Tailwind CSS", "SEO",
+  "WordPress",
+  "Shopify",
+  "Laravel",
+  "Next.js",
+  "React",
+  "Node.js",
+  "SEO",
+  "AI Automation",
+  "WooCommerce",
+  "TypeScript",
+  "Website Rescue",
+  "Maintenance & Support",
 ];
 
+/**
+ * The six selected projects in preview order, with the exact preview
+ * category / description / tags. URL + screenshot come from
+ * lib/projects-data.ts (public/shots), matched by title.
+ */
+const SELECTED = [
+  {
+    title: "Ridge Rock Landscaping",
+    label: "Landscaping · Outdoor Living",
+    desc: "Premium outdoor living and landscaping company website with large project imagery and a design that matches the quality of the work.",
+    tags: ["WordPress", "Elementor"],
+  },
+  {
+    title: "H&M Gardening",
+    label: "Landscaping · Palos Park, IL",
+    desc: "Landscaping and gardening services website for a Palos Park, Illinois business — clear services, local trust signals and an easy quote path.",
+    tags: ["WordPress", "Elementor", "Local SEO"],
+  },
+  {
+    title: "VO Immigration",
+    label: "Immigration Platform · Client Dashboard",
+    desc: "Premium immigration documentation platform — 22 service packages, client login and dashboard, admin-managed forms and purchase-gated downloads.",
+    tags: ["Next.js", "22 Packages", "Client Dashboard", "Payments"],
+  },
+  {
+    title: "JusticeParalegals",
+    label: "Legal Tech Platform · Forms & Directory",
+    desc: "Legal forms and paralegal services platform — guided document software, professional profiles, service pages and a growing guides library.",
+    tags: ["Next.js", "Forms Software", "Profiles", "Guides"],
+  },
+  {
+    title: "Discover Times",
+    label: "Featured · Home Decoration",
+    desc: "Home decoration studio website with room-by-room services, portfolio and consultation booking — built for speed and on-page SEO from the first line.",
+    tags: ["Laravel", "PHP", "SEO"],
+  },
+  {
+    title: "JobGader",
+    label: "Web App · Jobs Platform",
+    desc: "Jobs, internships and scholarships portal for students and graduates across 16 countries, built as a custom Next.js web app.",
+    tags: ["Next.js", "MERN"],
+  },
+];
+
+/* How It Works — preview copy. */
+const STEPS = [
+  {
+    title: "Discovery",
+    desc: "We talk through your business, your customers and what the project needs to achieve. You get a clear scope and a fixed quote.",
+  },
+  {
+    title: "Planning",
+    desc: "Pages and features are mapped, the right stack is chosen, and we agree the structure before anything is built.",
+  },
+  {
+    title: "Design & Build",
+    desc: "Built in stages on a live preview link, so you can see and comment on real progress every week.",
+  },
+  {
+    title: "Testing",
+    desc: "Forms, layouts on every device, speed and SEO basics are checked and fixed before anyone else sees the site.",
+  },
+  {
+    title: "Launch & Support",
+    desc: "The site goes live with a full handover, and I stay on hand for updates, fixes and the next round of improvements.",
+  },
+];
+
+/* FAQ — the preview's seven questions and answers; also the FAQPage schema. */
 const HOME_FAQS = [
   {
     q: "What kind of projects do you take on?",
-    a: "Business websites and online stores on WordPress, Shopify and WooCommerce; custom web apps and SaaS platforms on Next.js, Laravel and the MERN stack; plus SEO, AI automation, website rescue and ongoing maintenance. If your project spans more than one of those, that is normal — it is exactly why I work full stack.",
+    a: "Custom web applications on MERN, Next.js or Laravel; online stores on Shopify and WooCommerce; fast business websites on WordPress; plus SEO and AI automation. If your project spans more than one of those, that is normal — it is exactly why I work full stack.",
   },
   {
     q: "How long does a project take?",
-    a: "A business site is usually 1–3 weeks, a store 2–4 weeks depending on catalogue size, and custom web apps are scoped in phases from about 4 weeks. You get a clear timeline before we start.",
+    a: "A business site is usually 1–3 weeks. A store depends on catalogue size, typically 2–4 weeks. Custom web apps are scoped in phases and start from about 4 weeks. You get a clear timeline before we start.",
   },
   {
     q: "How much do you charge?",
     a: "Every project gets a fixed quote after a quick chat about your goals — scope, timeline and price written down before any work starts, so there are no surprises.",
   },
   {
-    q: "My website went down or I can't get it live. Can you help?",
-    a: "Yes. I restore sites after a domain or hosting expiry, fix WordPress errors like 503s caused by plugins, and plan and deploy sites people have built themselves — including projects written with AI tools. Send me the domain and what happened, and you get a fixed quote within 24 hours.",
+    q: "Can you take over an existing project?",
+    a: "Yes. I regularly pick up half-finished builds, inherited codebases and sites left by a previous developer. I start with an audit so you know exactly what you have before deciding what to fix.",
+  },
+  {
+    q: "Will my site be fast and SEO-friendly?",
+    a: "Always. Clean code, proper meta tags, schema and Core Web Vitals tuning are baked into every build — never charged as an extra.",
+  },
+  {
+    q: "My website went down. Can you help?",
+    a: "Yes. I restore sites after domain or hosting expiry, fix WordPress errors like 503s caused by plugins, and deploy sites people have built themselves — including projects written with AI tools.",
   },
   {
     q: "Do you offer support after launch?",
-    a: "Yes. Flexible maintenance plans cover updates, backups, security, uptime monitoring and small changes, so your project stays fast and secure long after launch.",
+    a: "Yes — flexible maintenance plans for updates, backups, security and small changes, so your project stays fast and secure long after launch.",
   },
 ];
 
 export default function HomePage() {
+  const selected = SELECTED.map((s) => ({
+    ...s,
+    project: PROJECTS.find((p) => p.title === s.title)!,
+  })).filter((s) => s.project);
+
   return (
     <>
       <JsonLd data={[personSchema(), businessSchema(), websiteSchema(), faqSchema(HOME_FAQS)]} />
       <Navbar />
       <main>
-        {/* ===== HERO — Asif white t-shirt video, slightly stronger overlay for a cleaner headline, he and the screens still show clearly ===== */}
-        <section className="relative overflow-hidden bg-white">
-          <HeroVideo
-            src="/asif-hero-white.mp4"
-            poster="/asif-hero-white-poster.jpg"
-            className="object-[82%_center] lg:object-center"
-          />
-          {/* Mobile: white wash behind the text at the top, video clear below */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(235,247,247,0.97)_0%,rgba(255,255,255,0.90)_42%,rgba(255,255,255,0.65)_72%,rgba(255,255,255,0.38)_100%)] lg:hidden"
-          />
-          {/* Desktop: light gradient on the text side only, Asif + screens clear on the right */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 hidden bg-[linear-gradient(100deg,rgba(235,247,247,0.99)_0%,rgba(255,255,255,0.94)_40%,rgba(255,255,255,0.62)_72%,rgba(255,255,255,0.30)_100%)] lg:block"
-          />
-          <div className="relative mx-auto w-full max-w-[1440px] px-5 py-20 lg:px-10 lg:py-32">
-            <Badge variant="outline" className="border-mint bg-white/75 font-bold text-teal">
-              Full-Stack Developer · Open for new projects
-            </Badge>
-            <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-extrabold tracking-tight text-teal [text-shadow:0_2px_18px_rgba(255,255,255,0.95)] sm:text-5xl lg:text-[68px]">
-              Websites, stores &amp; platforms that{" "}
-              <span className="text-mint underline decoration-mint/50 decoration-4 underline-offset-8">win customers.</span>
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed font-medium text-teal/90 [text-shadow:0_1px_12px_rgba(255,255,255,0.95)] lg:text-xl">
-              I&apos;m Asif — a full-stack developer and SEO specialist with 5+
-              years of experience, including 50+ projects delivered for US
-              businesses through my company and employer work. From a
-              landscaping site that generates calls to a SaaS platform with
-              logins, payments and document delivery, I build it, rank it
-              and support it.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <StartProjectButton size="lg" className="h-12 bg-teal-gradient px-7 text-base font-bold text-white hover:opacity-90">Start a project <ArrowRight /></StartProjectButton>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 border-teal/35 bg-white/70 px-7 text-base font-bold text-teal hover:bg-white hover:text-teal"
-              >
-                <Link href="/projects">View my work</Link>
-              </Button>
+        {/* ===== HERO — white t-shirt video, dark teal shade, stats band ===== */}
+        <div className="hero-v">
+          <HeroVideo src="/asif-hero-white.mp4" poster="/asif-hero-white-poster.jpg" />
+          <div className="hero-shade" />
+          <div className="wrap">
+            <div className="hero-inner">
+              <p className="eyebrow">Full-Stack Developer · SEO Specialist</p>
+              <h1>
+                Websites that <em>win clients.</em>
+                <br />
+                Built, ranked &amp; automated.
+              </h1>
+              <p className="hero-sub">
+                I&apos;m <b>Asif Rao</b> — I design, build and launch websites,
+                web apps and online stores for growing businesses, then help
+                them rank on Google and run on smart AI automation. One
+                developer, start to finish.
+              </p>
+              <div className="hero-ctas">
+                <Link className="btn gold" href="/projects">
+                  View my work →
+                </Link>
+                <Link className="btn light" href="/contact">
+                  Start a project
+                </Link>
+              </div>
+              <p className="hero-live">
+                <i></i>Open for new projects · Reply within 24 hours
+              </p>
             </div>
-            <dl className="mt-14 grid max-w-3xl grid-cols-2 gap-6 border-t border-teal/20 pt-8 sm:grid-cols-4">
+          </div>
+          <div className="hero-stats">
+            <div className="wrap">
               {STATS.map((s) => (
-                <div key={s.label}>
-                  <dd className="text-3xl font-extrabold text-teal [text-shadow:0_1px_10px_rgba(255,255,255,0.9)]">{s.value}</dd>
-                  <dt className="mt-1 text-sm font-semibold text-teal/70">{s.label}</dt>
+                <div className="stat" key={s.label}>
+                  <b>{s.value}</b>
+                  <small>{s.label}</small>
                 </div>
               ))}
-            </dl>
-          </div>
-        </section>
-
-        {/* ===== ABOUT — right below the hero ===== */}
-        <section className="bg-white">
-          <div className="mx-auto grid w-full max-w-[1440px] items-center gap-12 px-5 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
-            <div className="overflow-hidden rounded-2xl">
-              <Image
-                src="/desk-code.png"
-                alt="A developer workspace with code on screen"
-                width={1536}
-                height={1024}
-                className="aspect-[3/2] w-full object-cover"
-              />
-            </div>
-            <div>
-              <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">About me</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-                One developer, full stack — no hand-offs
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                For 5+ years I have built web apps, online stores and business
-                websites for clients in the US, UK, Australia, the UAE and
-                Pakistan. React, Node and Laravel for custom products; WordPress
-                and Shopify for content and commerce — so every project gets the
-                right tool instead of being forced into the same one.
-              </p>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                You work directly with the developer doing the work. A fixed
-                quote before we start, progress you can see every week, and
-                support after launch from the person who built the site.
-              </p>
-              <ul className="mt-7 space-y-3">
-                {[
-                  "Design, front-end, back-end and deployment handled by the same person",
-                  "Fast loads and strong Core Web Vitals from day one — never an upsell",
-                  "Clean, documented code your next developer can pick up without a rewrite",
-                  "Straight communication: replies within 24 hours, plain language",
-                ].map((point) => (
-                  <li key={point} className="flex gap-3 leading-relaxed text-teal">
-                    <Check className="mt-1 size-5 shrink-0 text-mint" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button asChild size="lg" variant="outline" className="border-teal/25 font-semibold text-teal hover:bg-mist">
-                  <Link href="/about">
-                    More about me <ArrowRight />
-                  </Link>
-                </Button>
-                <span className="text-sm font-semibold text-muted-foreground">
-                  {TECH.slice(0, 6).join(" · ")} and more
-                </span>
-              </div>
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* ===== SERVICES — big clear blocks, 3 per line on desktop ===== */}
-        <section className="bg-mist">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
+        {/* ===== MARQUEE — tech strip ===== */}
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[...TECH, ...TECH].map((t, i) => (
+              <span key={`${t}-${i}`}>{t}</span>
+            ))}
+          </div>
+        </div>
+
+        {/* ===== SERVICES — 3 core blocks + 2 support minis ===== */}
+        <section id="services">
+          <div className="wrap">
+            <div className="sec-head">
               <div>
-                <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">Services</p>
-                <h2 className="mt-3 max-w-2xl text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-                  Everything your business needs online
+                <p className="eyebrow">Services</p>
+                <h2>
+                  Everything your business <em>needs online</em>
                 </h2>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                  Three core services I specialise in — website, Google
-                  visibility and follow-up automation from one developer —
-                  plus rescue and maintenance support when you need it.
-                </p>
               </div>
-              <Button asChild variant="outline" size="lg" className="border-teal/25 bg-transparent font-semibold text-teal hover:bg-white">
-                <Link href="/services">
-                  All services <ArrowRight />
-                </Link>
-              </Button>
+              <p>
+                Three core services — web development, SEO and AI automation —
+                plus website rescue and maintenance support when you need
+                them. Fixed quote before any work starts.
+              </p>
             </div>
-
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="svc-grid">
               {MAIN_SERVICES.map((s, i) => (
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="group flex flex-col rounded-2xl bg-white p-8 transition-shadow hover:shadow-[0_18px_45px_-18px_rgba(0,129,135,0.35)] lg:p-10"
+                  className={i === 0 ? "svc-block featured" : "svc-block"}
                 >
-                  <span className="flex items-center justify-between">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-teal">
-                      <s.icon className="size-7 text-mint-light" />
+                  <div className="svc-top">
+                    <span className="svc-ic">
+                      <s.icon aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-sm font-bold text-mint">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </span>
-                  <span className="mt-6 text-2xl font-extrabold tracking-tight text-teal lg:text-[28px]">
-                    {s.name}
-                  </span>
-                  <span className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground lg:text-lg">
-                    {s.tagline}
-                  </span>
-                  <span className="mt-7 inline-flex items-center gap-1.5 font-bold text-teal underline decoration-mint decoration-2 underline-offset-4">
-                    Explore service
-                    <ArrowUpRight className="size-5 text-mint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="svc-num">/ {String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3>{s.name}</h3>
+                  <p>{s.short}</p>
+                  <div className="svc-tags">
+                    {(s.homeTags ?? s.tags).map((t) => (
+                      <i key={t}>{t}</i>
+                    ))}
+                  </div>
+                  <span className="svc-explore">
+                    Explore service <span className="arr">→</span>
                   </span>
                 </Link>
               ))}
             </div>
-
-            {/* Support offers — smaller, under the main three */}
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              {SUPPORT_SERVICES.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/services/${s.slug}`}
-                  className="group flex items-start gap-5 rounded-2xl border border-teal/10 bg-white/70 p-6 transition-shadow hover:shadow-[0_14px_35px_-18px_rgba(0,129,135,0.35)] lg:p-7"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-mist">
-                    <s.icon className="size-5 text-teal" />
+            <p className="svc-support-label">Support services</p>
+            <div className="svc-support">
+              {SUPPORT_SERVICES.map((s, i) => (
+                <Link key={s.slug} href={`/services/${s.slug}`} className="svc-mini">
+                  <span className="svc-ic">
+                    <s.icon aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="flex flex-wrap items-center gap-2 text-lg font-extrabold tracking-tight text-teal">
+                    <h3>
                       {s.name}
-                      <span className="rounded-full bg-mist px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-mint uppercase">
-                        Support
+                      <span className="svc-num">
+                        / {String(MAIN_SERVICES.length + i + 1).padStart(2, "0")}
                       </span>
-                    </span>
-                    <span className="mt-1 block text-[15px] leading-relaxed text-muted-foreground">
-                      {s.tagline}
-                    </span>
-                    <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-teal underline decoration-mint decoration-2 underline-offset-4">
-                      Explore service
-                      <ArrowUpRight className="size-4 text-mint transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </h3>
+                    <p>{s.short}</p>
+                    <span className="svc-explore">
+                      Explore service <span className="arr">→</span>
                     </span>
                   </span>
                 </Link>
@@ -275,86 +313,129 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ===== SELECTED WORK — six only, the rest lives on /projects ===== */}
-        <section className="bg-white">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
+        {/* ===== SELECTED WORK — six projects, paper background ===== */}
+        <section id="work">
+          <div className="wrap">
+            <div className="sec-head">
               <div>
-                <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">Selected work</p>
-                <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-                  Work that ships and performs
+                <p className="eyebrow">Selected Work · 01 / 06</p>
+                <h2>
+                  Work that ships <em>and performs</em>
                 </h2>
-                <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                  Six of {PROJECTS.length} live projects — landscaping sites, legal
-                  and immigration platforms, a home decor site and a job portal.
-                  Every one is live; click through and check.
-                </p>
               </div>
-              <Button asChild size="lg" className="bg-teal font-semibold text-white hover:bg-teal-deep">
-                <Link href="/projects">
-                  All work <ArrowRight />
-                </Link>
-              </Button>
+              <p>
+                Six selected projects — landscaping, full legal-tech
+                platforms, home decoration and a web app. The complete
+                portfolio lives on the All Work page.
+              </p>
             </div>
-
-            <div className="mt-14 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {SELECTED_PROJECTS.map((p, i) => (
-                <ProjectCard key={p.title} project={p} index={i} />
+            <div className="sel-grid">
+              {selected.map((s, i) => (
+                <ProjectCard
+                  key={s.title}
+                  project={s.project}
+                  index={i}
+                  label={s.label}
+                  desc={s.desc}
+                  tags={s.tags}
+                  total={selected.length}
+                />
               ))}
             </div>
-
-            <div className="mt-16 text-center">
-              <Button asChild size="lg" variant="outline" className="h-12 border-teal/25 bg-transparent px-8 font-semibold text-teal hover:bg-mist">
-                <Link href="/projects">
-                  See all {PROJECTS.length} projects <ArrowRight />
-                </Link>
-              </Button>
+            <div className="all-work-cta">
+              <p>
+                <b>Want to see everything?</b> All {PROJECTS.length} projects —
+                landscaping, platforms &amp; legal tech, stores and web apps —
+                are on one page with filters.
+              </p>
+              <Link className="btn solid" href="/projects">
+                View all projects →
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* ===== PROCESS ===== */}
-        <section className="bg-mist">
-          <div className="mx-auto w-full max-w-[1440px] px-5 py-16 lg:px-10 lg:py-24">
-            <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">How it works</p>
-            <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-              From your idea to a working website
+        {/* ===== RESCUE BAND ===== */}
+        <div className="rescue">
+          <div className="wrap">
+            <p className="eyebrow">Website Rescue</p>
+            <h2>
+              Website down, broken, or <em>stuck before launch?</em>
             </h2>
-            <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-              {[
-                ["Discovery", "We talk through your business and goals. You get a clear scope and a fixed quote."],
-                ["Planning", "Pages, features and the right stack agreed before anything is designed or built."],
-                ["Design & build", "Built in stages on a live preview link — real progress you can comment on."],
-                ["Testing", "Forms, payments, every device, speed and SEO basics checked and fixed."],
-                ["Launch & support", "Go-live with a full handover, then ongoing help whenever you need it."],
-              ].map(([title, desc], i) => (
-                <div key={title} className="border-t-2 border-mint pt-5">
-                  <p className="font-mono text-sm font-bold text-mint">Step {i + 1}</p>
-                  <h3 className="mt-2 text-xl font-extrabold text-teal">{title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{desc}</p>
+            <p>
+              Expired domain or hosting, a plugin update that took WordPress
+              down, or a site built with AI tools that you can&apos;t get
+              live. Send me the domain and what happened — you get a fixed
+              quote within 24 hours.
+            </p>
+            <StartProjectButton
+              service="Website Rescue"
+              variant="ghost"
+              className="btn light h-auto rounded-full px-7 py-3.5 text-[15px] font-extrabold hover:bg-transparent"
+            >
+              Get my site back →
+            </StartProjectButton>
+          </div>
+        </div>
+
+        {/* ===== HOW IT WORKS — dark ink, 5 steps ===== */}
+        <section id="process">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <p className="eyebrow">How It Works</p>
+                <h2>
+                  From your idea to a{" "}
+                  <em style={{ color: "var(--gold)" }}>working website</em>
+                </h2>
+              </div>
+              <p>
+                Five clear steps, each with something you can see. You always
+                know which stage we are in and what comes next.
+              </p>
+            </div>
+            <div className="steps">
+              {STEPS.map((s, i) => (
+                <div className="step" key={s.title}>
+                  <b>STEP {String(i + 1).padStart(2, "0")}</b>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ===== FAQ ===== */}
-        <section className="bg-white">
-          <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-5 py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16 lg:px-10 lg:py-24">
+        {/* ===== FAQ — 7 preview questions ===== */}
+        <section id="faq">
+          <div className="wrap faq-grid">
             <div>
-              <p className="text-sm font-bold tracking-[0.2em] text-mint uppercase">FAQ</p>
-              <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-teal lg:text-5xl">
-                Got questions? I&apos;ve got answers.
+              <p className="eyebrow">FAQ</p>
+              <h2>
+                Got questions?
+                <br />
+                I&apos;ve got answers.
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                The questions clients ask most before we start. Anything else on
-                your mind? Send a message — I reply within 24 hours.
+              <p className="lead">
+                The questions clients ask most before we start. Anything else
+                on your mind? Send a message — I reply within 24 hours.
               </p>
             </div>
-            <Faq items={HOME_FAQS} />
+            <div>
+              {HOME_FAQS.map((f) => (
+                <details key={f.q}>
+                  <summary>
+                    {f.q}
+                    <span className="plus">+</span>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
+        {/* ===== QUOTE FORM ===== */}
         <ContactCta />
       </main>
       <Footer />
